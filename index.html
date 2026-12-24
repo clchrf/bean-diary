@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>豆子日記</title>
+<meta name="description" content="寫一句今天的好事，豆子人馬上幫你畫下來。不用登入，日記只留在你的手機裡。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="豆子日記"><meta property="og:title" content="豆子日記"><meta property="og:description" content="寫一句今天的好事，豆子人馬上幫你畫下來。"><meta property="og:image" content="https://clchrf.com/bean-diary/cover.png"><meta property="og:url" content="https://clchrf.com/bean-diary/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--fill:#f0f0f3;--ink:#1d1d1f;--ink2:#6e6e73;--ink3:#86868b;--shadow:0 0 0 1px rgba(0,0,0,.05),0 14px 34px -14px rgba(0,0,0,.16);--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0;text-wrap:balance}svg{display:block;width:100%;height:auto}button,textarea,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid #0066cc88;outline-offset:2px}
+.main,.line{min-height:50px;padding:0 24px;border-radius:99px;font-size:17px;font-weight:600}.main{background:var(--ink);color:#fff}.line{background:var(--fill)}
+.w{max-width:1080px;margin:0 auto;padding-inline:20px}.row{display:flex;flex-wrap:wrap;gap:10px}
+header{position:sticky;top:0;z-index:5;padding-top:var(--t);background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+header .w{height:56px;display:flex;align-items:center;gap:10px;font-weight:700}#stat{margin-left:auto;font-size:14px;font-weight:600;color:var(--ink2)}#more{min-height:44px;padding:0 16px;border-radius:99px;background:var(--fill);font-size:15px;font-weight:600}
+#today{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding-block:44px 36px}
+.d{font-size:15px;font-weight:600;color:var(--ink2)}h1{font-size:clamp(34px,5vw,56px);font-weight:700;letter-spacing:-.025em;line-height:1.16;margin:8px 0 12px;white-space:pre-line}#sub{color:var(--ink2);margin-bottom:20px}#today .row{margin-top:18px}
+#hero{display:block;width:100%;border-radius:28px;box-shadow:var(--shadow);padding:18px;background:#fff}#hero svg{max-width:46vh;margin:auto}
+#wall{padding-block:28px calc(48px + var(--b))}.nav{display:flex;align-items:center;gap:8px;margin-bottom:16px}.nav h2{flex:1;font-size:clamp(30px,4.4vw,44px);letter-spacing:-.02em;line-height:1.1}.nav button{width:46px;height:46px;border-radius:50%;background:var(--fill);font-size:19px}
+.card{border-radius:28px;box-shadow:var(--shadow);padding:clamp(10px,2.4vw,26px)}#g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}#g span{font-size:13px;font-weight:600;text-align:center;color:var(--ink3);padding:4px 0}
+#g button{aspect-ratio:1;padding:1px;border-radius:12px;display:grid;place-items:center;font-size:14px;color:var(--ink2);width:100%}#g button:disabled{opacity:1;color:#d2d2d7}#g .now{background:var(--ink);color:#fff;font-weight:700}#g .pop{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+#wall .row{margin-top:20px}
+dialog{border:0;padding:0;margin:0 auto;color:inherit;background:#fff;width:min(600px,100vw);max-width:none;height:100%;max-height:none}dialog::backdrop{background:#0006}
+dialog[open]{display:flex;flex-direction:column}.in{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:calc(10px + var(--t)) 20px 20px}.end{padding:12px 20px calc(16px + var(--b));display:grid;gap:8px;box-shadow:0 -1px 0 rgba(0,0,0,.06)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:46px}.bar button{min-height:44px;padding:0 16px;border-radius:99px;background:var(--fill);font-size:15px;font-weight:600}
+dialog h2{font-size:30px;letter-spacing:-.02em;line-height:1.2}
+#txt{width:100%;min-height:150px;border:0;border-radius:22px;box-shadow:var(--shadow);padding:18px 20px;font-size:19px;line-height:1.6;resize:none;field-sizing:content;max-height:42vh}::placeholder{color:var(--ink3)}
+.chip{min-height:44px;padding:0 16px;border-radius:99px;background:var(--fill);font-size:15px;font-weight:600}
+.note{font-size:14px;color:var(--ink2)}#help{background:#fff4d6;border-radius:18px;padding:12px 16px;font-size:16px}#help a{color:#0058b0;font-weight:700}
+.pic{border-radius:28px;box-shadow:var(--shadow);padding:10px}.pic svg{max-width:min(100%,40vh);margin:auto}
+#cap{width:100%;min-height:48px;border:0;border-bottom:2px solid var(--fill);border-radius:0;font-size:24px;font-weight:700;text-align:center;background:none;padding:4px}
+#alts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}#alts button,#lib button{border-radius:16px;box-shadow:inset 0 0 0 1px #e3e3e8;padding:4px;font-size:14px;font-weight:600}#alts .on,#lib .on{box-shadow:inset 0 0 0 3px var(--ink)}
+#cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}#cols button{aspect-ratio:1;min-height:44px;width:100%;display:grid;place-items:center;padding:0}#cols i{width:min(30px,100%);aspect-ratio:1;border-radius:50%;background:var(--c)}#cols .on i{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+#lib{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#say{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink2);font-size:18px}#dcap{font-size:28px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two button{padding:0 8px}.red{color:#c2261c}
+#set section{border-radius:22px;box-shadow:var(--shadow);padding:18px;display:grid;gap:10px}#set b{font-size:18px}#paste{width:100%;min-height:70px;border:0;border-radius:14px;background:var(--fill);padding:12px;font-size:16px}
+#snap img{width:100%;border-radius:20px;box-shadow:var(--shadow)}
+#toast{position:fixed;inset:auto auto calc(24px + var(--b)) 50%;transform:translateX(-50%);margin:0;border:0;background:var(--ink);color:#fff;border-radius:26px;padding:4px 22px;align-items:center;gap:8px;width:max-content;max-width:92vw;min-height:50px;font-size:16px;font-weight:600}#toast:popover-open{display:flex}#toast button{min-height:44px;text-decoration:underline}
+.go path{stroke-dasharray:1;animation:d .4s ease-out both;animation-delay:calc(var(--i)*20ms)}.go path[data-f]{stroke-dasharray:none;animation-name:f}
+@keyframes d{from{stroke-dashoffset:1;opacity:0}5%{opacity:1}to{stroke-dashoffset:0}}@keyframes f{from{opacity:0}}@keyframes pop{from{transform:scale(3);opacity:0}}
+@media(max-width:760px){#today{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:20px 24px}#hero svg{max-width:min(80%,32vh)}#wall .card{margin-inline:-8px}#cols{grid-template-columns:repeat(6,minmax(0,1fr))}#cols button{aspect-ratio:auto}}
+@media(max-height:640px){#pick .pic svg{max-width:27vh}#pick .in{gap:8px}}
+@media(prefers-reduced-motion:reduce){.go path,#g .pop{animation:none}}
+</style></head><body>
+<header><div class="w">豆子日記<span id="stat"></span><button id="more">更多</button></div></header>
+<main class="w"><section id="today"><div><p class="d" id="date0"></p><h1 id="ttl"></h1><p id="sub"></p><div class="row"><button id="write" class="main"></button><button id="swap" class="line">換一題</button><button id="yest" class="line">補寫昨天</button></div></div><button id="hero"></button></section>
+<section id="wall"><div class="nav"><h2 id="mon"></h2><button id="prev" aria-label="上個月">←</button><button id="next" aria-label="下個月">→</button></div><div class="card"><div id="g"></div></div><div class="row"><button id="monImg" class="line">把這個月做成一張圖</button></div></section></main>
+
+<dialog id="pad" aria-labelledby="padT"><div class="in"><div class="bar"><button data-x>先不寫</button><span class="d" id="padD"></span></div><h2 id="padT"></h2><textarea id="txt" maxlength="1500" aria-labelledby="padT"></textarea><div class="row" id="seeds"></div><p class="note">一句話就夠。也可以按鍵盤上的麥克風，用說的。</p></div><div class="end"><button id="draw" class="main">畫下來</button><button id="only" class="line">只改文字，圖不變</button></div></dialog>
+
+<dialog id="pick" aria-label="挑一張圖"><div class="in"><div class="bar"><button id="reword">改文字</button><span class="d" id="pickD"></span></div><p id="help" hidden>如果你現在很難受，可以打 <a href="tel:1925">1925 安心專線</a>，24 小時都有人接聽。</p><div class="pic" id="pic"></div><input id="cap" maxlength="20" aria-label="標題，可以修改" enterkeyhint="done"><div id="alts"></div><div id="cols" role="group" aria-label="換顏色"></div></div><div class="end"><button id="ok" class="main">就這張了</button></div></dialog>
+
+<dialog id="all" aria-label="全部的圖"><div class="in"><div class="bar"><b>全部的圖</b><button data-x>關閉</button></div><div id="lib"></div></div></dialog>
+
+<dialog id="day" aria-labelledby="dcap"><div class="in"><div class="bar"><button id="older" aria-label="前一篇">←</button><span class="d" id="dayD"></span><button id="newer" aria-label="後一篇">→</button></div><div class="pic" id="dpic"></div><h2 id="dcap"></h2><p id="say"></p><div class="two"><button id="repick" class="line">換一張圖</button><button id="edit" class="line">修改文字</button></div><button id="del" class="line red">刪除這一天</button></div><div class="end two"><button data-x class="line">關閉</button><button id="share" class="main">分享這張圖</button></div></dialog>
+
+<dialog id="set" aria-label="更多"><div class="in"><div class="bar"><b>更多</b><button data-x>關閉</button></div>
+<section><b>你的日記只在這裡</b><p>日記存在這支手機或電腦的瀏覽器裡，不會傳出去，我們也看不到。所以換手機、清除瀏覽資料或用無痕模式時，日記會不見，記得偶爾備份。</p></section>
+<section><b>備份</b><p id="last" class="note"></p><button id="bak" class="main">備份全部日記</button><button id="copy" class="line">複製全部文字</button></section>
+<section><b>還原</b><p>選擇備份檔，或貼上備份內容。同一天如果兩邊都有，會留下比較新的那篇。</p><button id="pickf" class="line">選擇備份檔</button><input id="file" type="file" accept=".json,application/json,text/plain" hidden><textarea id="paste" aria-label="貼上備份內容" placeholder="或把備份內容貼在這裡"></textarea><button id="res" class="line" disabled>還原貼上的內容</button></section>
+<section id="home1"><b>放到手機主畫面</b><p>iPhone：在 Safari 按分享，再選「加入主畫面」。<br>Android：在 Chrome 按右上角選單，再選「加到主畫面」。</p></section></div></dialog>
+
+<dialog id="snap" aria-label="存圖"><div class="in"><div class="bar"><b>長按圖片就能儲存</b><button data-x>關閉</button></div><img id="shot" alt="今天的圖"></div></dialog>
+<div id="toast" role="status" popover="manual"><span id="tm"></span><button id="undo">復原</button></div>
+<script>
+// Turns one drawing (the JSON described in prompt.js) into an SVG string. Only checked numbers and fixed colours reach the markup.
+const COLORS={coral:'#ff6b4a',yellow:'#ffb800',blue:'#36a2eb',pink:'#ff7fae',green:'#3dba78'};
+// Drawings with v:2 use one of these sets: a main colour, b second colour, c soft background. Older drawings keep COLORS.
+const PAL={coral:['#ff6b4a','#2f9e8f','#ffe3d6'],yellow:['#ffb800','#3d7ff0','#fff0bf'],blue:['#36a2eb','#ff8a5c','#d9eefc'],pink:['#ff7fae','#7a5cf0','#ffe2ec'],green:['#3dba78','#ffb02e','#daf4e3'],purple:['#8f6bf2','#ffc233','#e9e1ff'],mint:['#1fbfae','#ff7a90','#d3f5f0'],orange:['#ff8a1f','#2b6fd6','#ffe8cc'],berry:['#d93b7c','#ff9f45','#ffdfea'],sky:['#5b8def','#ffd23f','#e0eaff'],lime:['#8cc63f','#ff6f91','#ebf7d3'],sunset:['#ff5c5c','#8a63d2','#ffe0cf']};
+// Ready-made props around 0,0: [points, fill, options] or ['o',x,y,rx,ry,fill]
+const box=(a,b,c,d)=>[[a,b],[c,b],[c,d],[a,d]];
+const PROPS={
+ tree:[[box(-3,8,3,30),'paper',{sharp:1}],['o',0,-8,18,20,'col']],
+ flower:[[[[0,2],[1,14],[0,28]]],[[[0,20],[9,12],[11,18]],'col2'],...[0,1,2,3,4].map(j=>['o',Math.sin(j*1.257)*8,-6-Math.cos(j*1.257)*8,5.5,5.5,'col']),['o',0,-6,4,4,'paper']],
+ mountain:[[[[-36,22],[-8,-22],[6,0],[14,-10],[36,22]],'col2',{sharp:1}],[[[-16,-9],[-8,-22],[0,-9],[-5,-12],[-9,-6]],'paper',{sharp:1}]],
+ house:[[box(-18,-4,18,22),'paper',{sharp:1}],[[[-24,-4],[0,-24],[24,-4]],'col',{sharp:1}],[box(-5,8,5,22),'col2',{sharp:1}]],
+ cup:[[[[8,-4],[16,-3],[14,6],[7,6]]],[[[-10,-8],[10,-8],[8,12],[-8,12]],'col',{sharp:1}],[[[-4,-13],[-6,-18],[-3,-23]],'',{w:.7}],[[[4,-13],[2,-18],[5,-23]],'',{w:.7}]],
+ book:[[[[0,-8],[-12,-12],[-24,-8],[-24,10],[-12,7],[0,11]],'paper',{sharp:1}],[[[0,-8],[12,-12],[24,-8],[24,10],[12,7],[0,11]],'soft',{sharp:1}],[[[-19,-3],[-12,-5],[-5,-3]],'',{w:.7}],[[[-19,3],[-12,1],[-5,3]],'',{w:.7}]],
+ laptop:[[box(-18,-16,18,8),'col2',{sharp:1}],[[[-24,14],[-18,8],[18,8],[24,14]],'paper',{sharp:1}]],
+ phone:[[box(-9,-16,9,16),'paper',{sharp:1}],[box(-6,-11,6,9),'col',{sharp:1,w:.7}]],
+ tv:[[box(-36,-24,36,20),'paper',{sharp:1,w:1.3}],[box(-31,-19,31,15),'soft',{sharp:1,w:.7}],[[[-12,28],[12,28]]],[[[0,20],[0,28]]]],
+ gift:[[box(-15,-4,15,18),'col',{sharp:1}],[box(-18,-11,18,-3),'col2',{sharp:1}],[[[0,-11],[0,18]]],[[[0,-11],[-11,-20],[-13,-12]],'paper'],[[[0,-11],[11,-20],[13,-12]],'paper']],
+ trophy:[[[[-11,-14],[-20,-13],[-17,-2],[-8,0]]],[[[11,-14],[20,-13],[17,-2],[8,0]]],[[[-12,-18],[12,-18],[9,0],[0,6],[-9,0]],'col'],[[[0,6],[0,14]]],[box(-9,14,9,20),'col2',{sharp:1}]],
+ balloon:[[[[0,8],[3,20],[-2,34]],'',{w:.7}],['o',0,-8,13,16,'col'],[[[-6,-13],[-3,-18]],'',{w:.7}]],
+ umbrella:[[[[0,-12],[0,24],[6,28],[9,23]]],[[[-26,-2],[-20,-18],[0,-26],[20,-18],[26,-2],[13,-5],[0,-2],[-13,-5]],'col']],
+ bowl:[[[[-8,-11],[-10,-17],[-7,-23]],'',{w:.7}],[[[6,-11],[4,-17],[7,-23]],'',{w:.7}],['o',0,-4,20,5,'soft'],[[[-20,-4],[-15,10],[-7,15],[7,15],[15,10],[20,-4],[0,1]],'col2']],
+ cake:[[box(-20,-2,20,18),'paper',{sharp:1}],[[[-20,-8],[20,-8],[20,3],[13,8],[7,2],[0,8],[-7,2],[-13,8],[-20,3]],'col'],[[[0,-8],[0,-18]],'',{w:1.3}],['o',0,-23,2.5,4,'col2']],
+ bag:[[[[-6,-14],[-5,-21],[5,-21],[6,-14]]],[[[-14,18],[-15,-6],[-9,-14],[9,-14],[15,-6],[14,18]],'col2',{sharp:1}],[box(-9,2,9,13),'paper',{sharp:1}]],
+ plane:[[[[-20,2],[20,-14],[2,14],[-3,5]],'paper',{sharp:1}],[[[-3,5],[20,-14]],'',{sharp:1,w:.7}],[[[-30,12],[-22,9]],'',{w:.7}]],
+ bulb:[['o',0,-6,12,13,'col'],[box(-5,8,5,15),'paper',{sharp:1}],[[[-4,-4],[0,0],[4,-4]],'',{w:.7}]],
+ car:[[[[-16,-2],[-10,-14],[10,-14],[17,-2]],'soft',{sharp:1}],[[[-27,-2],[25,-2],[28,10],[-27,10]],'col',{sharp:1}],['o',-15,11,6,6,'paper'],['o',15,11,6,6,'paper']],
+ letter:[[box(-18,-12,18,12),'paper',{sharp:1}],[[[-18,-12],[0,3],[18,-12]],'',{sharp:1}],['o',0,3,4,4,'col']]};
+function bean(d,k=1){
+  let seed=77,i=0,o='';const R=()=>(seed=(seed*16807)%2147483647)/2147483647,INK='var(--pen,#1d1d1f)',v2=d?.v===2,[A1,B0,C0]=PAL[d?.color]||PAL.coral,tone=v2&&(d.tone==='one'||d.tone==='two')?d.tone:'',mix=q=>'#'+[1,3,5].map(j=>Math.round(parseInt(A1.slice(j,j+2),16)*q+255*(1-q)).toString(16).padStart(2,'0')).join(''),TINT=mix(.5),C1=tone?mix(.2):C0,B1=tone==='one'?TINT:B0,CH=tone?A1:B0,col=v2?A1:COLORS[d?.color]||COLORS.coral;
+  const COL=col;
+  const N=(v,f=100,a=-10,b=210)=>{v=typeof v==='number'&&isFinite(v)?v:f;return Math.max(a,Math.min(b,v))};
+  const P2=(p,f=[100,100])=>Array.isArray(p)?[N(p[0],f[0]),N(p[1],f[1])]:f;
+  const f1=v=>v.toFixed(1);
+  const cr=(p,z)=>{const n=p.length,g=j=>z?p[(j+n)%n]:p[Math.max(0,Math.min(n-1,j))];let s=`M${f1(p[0][0])} ${f1(p[0][1])}`;for(let j=0;j<(z?n:n-1);j++){const a=g(j-1),b=g(j),c=g(j+1),e=g(j+2);s+=`C${f1(b[0]+(c[0]-a[0])/6)} ${f1(b[1]+(c[1]-a[1])/6)} ${f1(c[0]-(e[0]-b[0])/6)} ${f1(c[1]-(e[1]-b[1])/6)} ${f1(c[0])} ${f1(c[1])}`}return s+(z?'Z':'')};
+  const poly=(p,z)=>'M'+p.map(q=>q.map(f1).join(' ')).join('L')+(z?'Z':'');
+  const put=(s,st,w,f,fade)=>o+=`<path pathLength="1" ${f||fade?'data-f="1" ':''}style="--i:${i++}" d="${s}" fill="${f||'none'}" stroke="${st}" stroke-width="${f1(w*k)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const el=(x,y,a,b=a,n=12)=>Array.from({length:n},(_,j)=>[x+Math.cos(j/n*6.2832)*a,y+Math.sin(j/n*6.2832)*b]);
+  // Print textures: dots and stripes are cut to the shape by arithmetic, so the SVG needs no ids
+  const flat=p=>p.flatMap((b,j)=>{const n=p.length,a=p[(j+n-1)%n],c=p[(j+1)%n],e=p[(j+2)%n];return[0,.25,.5,.75].map(t=>[0,1].map(q=>.5*(2*b[q]+(c[q]-a[q])*t+(2*a[q]-5*b[q]+4*c[q]-e[q])*t*t+(3*b[q]-a[q]-3*c[q]+e[q])*t*t*t)))});
+  const rows=(p,step,fn)=>{const ys=p.map(q=>q[1]);let s='',n=0;for(let y=Math.min(...ys)+step*.6;y<Math.max(...ys)&&n<60;y+=step,n++){const X=[];p.forEach((a,j)=>{const b=p[(j+1)%p.length];if((a[1]>y)!==(b[1]>y))X.push(a[0]+(y-a[1])/(b[1]-a[1])*(b[0]-a[0]))});X.sort((a,b)=>a-b);for(let j=0;j+1<X.length;j+=2)s+=fn(X[j],X[j+1],y,n)}return s};
+  const dots=(p,c,g=6.5,w=3.1)=>put(rows(p,g*.87,(a,b,y,n)=>{let s='';for(let x=Math.ceil((a+1.5)/g)*g+(n%2?g/2:0);x<b-1.5;x+=g)s+=`M${f1(x)} ${f1(y)}h.01`;return s})||'M0 0',c,w/k,'',1);
+  const stripes=(p,c)=>put(rows(p,6,(a,b,y)=>b-a>4?`M${f1(a+2)} ${f1(y)}H${f1(b-2)}`:'')||'M0 0',c,2.6/k,'',1);
+  const L=(p,{z=0,c=INK,f='',sharp=0,w=1}={})=>{const q=p.map(v=>[v[0]+(R()-.5)*1.4,v[1]+(R()-.5)*1.4]),s=sharp?poly(q,z):cr(q,z);
+    if(f==='paper')put(s,'none',0,'var(--paper,#fff)');if(f==='ink')put(s,INK,2.6*w,INK);
+    if(f==='soft')put(s,'none',0,C1);
+    if(f==='dots'||f==='stripes'){put(s,'none',0,'var(--paper,#fff)');const h=sharp?q:flat(q);f==='dots'?dots(h,col):stripes(h,B1)}
+    if(f==='col'||f==='col2'){const col=f==='col2'?B1:COL;put(s,'none',0,'var(--paper,#fff)');const h=q.map(v=>[v[0]+3.5,v[1]+3.5]);put(sharp?poly(h,z):cr(h,z),'none',0,col)}
+    if(c!=='none'&&f!=='ink')put(s,c,2.6*w)};
+  const dot=(x,y,r,c=INK)=>put(cr(el(x,y,r,r,6),1),'none',0,c);
+  function man(m){
+    const me=m.man!=='other',z=N(m.size,1,.5,v2?1.8:1.3),r=15*z,h=P2(m.head),hip=P2(m.hip,[h[0],h[1]+42*z]),[x,y]=h;
+    let dx=hip[0]-x,dy=hip[1]-y;const len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len,nx=-uy,ny=ux; // body axis and its normal
+    const at=(t,s)=>[x+ux*t+nx*s,y+uy*t+ny*s],flip=uy<.3?-1:1;
+    const body=[at(0,r*.95),at(-r*.85,r*.6),at(-r*1.05,0),at(-r*.85,-r*.6),at(0,-r*.95),at(len/2+2,-r*1.05),at(len+3*z,-r*.8),at(len+6*z,0),at(len+3*z,r*.8),at(len/2+2,r*1.05)];
+    const feet=[0,1].map(j=>P2(m.feet?.[j],[hip[0]+(j?10:-10),180])).sort((a,b)=>a[0]-b[0]),hands=[0,1].map(j=>P2(m.hands?.[j],[hip[0]+(j?24:-24),hip[1]-6]));
+    const lie=uy<.5;feet.forEach((f,j)=>{const s=lie?at(len+4*z,j?-4*z:4*z):at(len+4*z,j?-5*z:5*z),q=[(s[0]+f[0])/2,(s[1]+f[1])/2];if(!lie&&Math.abs(f[0]-s[0])>24*z)q[1]-=5;L([s,q,f,[f[0]+4*z*(N(m.look,0,-1,1)<0?-1:1),f[1]]])});
+    if(!me&&m.hair==='long')L([at(-r*.9,-r*.8),at(r*.2,-r*1.35),at(r*1.4,-r*1.2),at(r*1.4,r*1.2),at(r*.2,r*1.35),at(-r*.9,r*.8)],{f:'ink',z:1});
+    if(m.wear==='cape')L([at(r*1.1,r*.8),at(len*.6,r*1.9),at(len+9*z,r*2.3),at(len+5*z,0),at(len+9*z,-r*2.3),at(len*.6,-r*1.9),at(r*1.1,-r*.8)],{z:1,f:'col2'});
+    L(body,{z:1,f:'paper'});
+    if(me){const b=at(len-6*z,0);if(!m.back)L(el(b[0],b[1],r*.6,7*z,8),{z:1,c:'none',f:'col'});L([at(-r,0),at(-r-8,2),at(-r-11,-5)],{w:.9});L([at(-r,-2),at(-r-5,-6),at(-r-6,-11)],{w:.9})}
+    else if(m.hair==='bun'){const b=at(-r-5*z,0);L(el(b[0],b[1],6*z,5.5*z,8),{z:1,f:'paper'})}
+    else if(m.hair==='short'||m.hair==='long')L([at(-r*.35,r*.86),at(-r*.85,r*.62),at(-r*1.1,0),at(-r*.85,-r*.62),at(-r*.35,-r*.86),at(-r*.62,0)],{z:1,f:'ink',w:.6});
+    const lk=N(m.look,0,-1,1)*r*.28,F=(a,b)=>[x+a*z+(lie?0:lk),y+b*z],mood=m.mood;
+    if(!m.back){if(v2&&mood!=='sad')for(const s of[-10,10])put(cr(el(...F(s,4.5),2.6*z,1.8*z,8),1),'none',0,me?CH:col);
+    if(mood==='calm'||mood==='happycry'||mood==='laugh')for(const s of[-5.5,5.5])L([F(s-2.6,mood==='calm'?-1:0),F(s,mood==='calm'?1:-3),F(s+2.6,mood==='calm'?-1:0)],{w:.75});
+    else for(const s of[-5,5])dot(...F(s,-1),1.9*z);
+    if(mood==='laugh')L([F(-5,4),F(5,4),F(3.4,9),F(0,11),F(-3.4,9)],{z:1,f:'ink',w:.6});
+    else if(mood==='wow')L(el(...F(0,6.5),2.6*z,3.2*z,6),{z:1,w:.7});
+    else if(mood==='sad')L([F(-3.5,8),F(0,5.8),F(3.5,8)],{w:.8});
+    else L([F(-4,5),F(0,7.8),F(4,5)],{w:.8});
+    if(mood==='sad'||mood==='happycry'){const t=F(mood==='sad'?6.5:8.5,5);L([[t[0],t[1]-3],[t[0]+2.2,t[1]+1.5],[t[0],t[1]+3.5],[t[0]-2.2,t[1]+1.5]],{z:1,c:tone?col:'#36a2eb',f:'paper',w:.6})}}
+    if(m.wear==='scarf'){L([at(r,r*.5),at(r*1.9,r*.75),at(r*1.8,r*1.25),at(r,r*1)],{z:1,f:'col2',sharp:1});L([at(r*.85,-r*1.15),at(r*.85,r*1.15),at(r*1.25,r*1.15),at(r*1.25,-r*1.15)],{z:1,f:'col2'})}
+    if(m.wear==='party')L([at(-r*.75,r*.62),at(-r*2.1,0),at(-r*.75,-r*.62)],{z:1,f:'col2',sharp:1});
+    if(m.wear==='crown')L([at(-r*.7,r*.75),at(-r*1.65,r*.85),at(-r*1.15,r*.35),at(-r*1.8,0),at(-r*1.15,-r*.35),at(-r*1.65,-r*.85),at(-r*.7,-r*.75)],{z:1,f:'col2',sharp:1});
+    if(m.wear==='headphones'){L([at(0,r*1.15),at(-r*.9,r*.9),at(-r*1.2,0),at(-r*.9,-r*.9),at(0,-r*1.15)],{w:1.3});for(const s of[1,-1]){const e=at(0,s*r*1.15);L(el(e[0],e[1],4*z,6*z,8),{z:1,f:'col2'})}}
+    const sh=at(r+7*z,0);hands.forEach((q,j)=>{const s=j?1:-1,a=lie?sh:[sh[0]+s*r*.85*Math.sign(q[0]-sh[0]||s)*s,sh[1]],b=[(a[0]+q[0])/2,(a[1]+q[1])/2+Math.min(6,Math.hypot(a[0]-q[0],a[1]-q[1])*.14)];L([a,b,q])});
+  }
+  function pet(m){const x=N(m.x),y=N(m.y,180),s=N(m.look,-1,-1,1)>0?-1:1,q=p=>p.map(v=>[x+(v[0]-120)*s,y+v[1]-180]);
+    L(q([[142,176],[158,170],[157,150],[164,144]]));
+    if(m.pet==='dog'){L(q([[102,180],[102,156],[106,146],[126,146],[140,160],[142,180]]),{z:1,f:'paper'});L(q([[98,136],[102,122],[118,118],[131,124],[133,140],[124,150],[108,150],[97,146]]),{z:1,f:'paper'});L(q([[126,122],[137,126],[139,144],[131,146],[127,134]]),{z:1,f:'col'});L(q([[106,121],[99,122],[96,134],[101,138]]),{z:1,f:'col'});for(const p of q([[107,134],[119,134]]))dot(...p,1.9);dot(...q([[111,140]])[0],2.6);L(q([[106,144],[111,146],[117,144]]),{w:.7});L(q([[118,180],[118,168]]),{w:.8})}
+    else{L(q([[100,180],[98,150],[104,134],[107,122],[114,130],[124,130],[131,121],[134,136],[131,148],[142,160],[142,180]]),{z:1,f:'col'});for(const p of q([[112,138],[124,138]]))dot(...p,1.9);L(q([[115,143],[118,145],[121,143]]),{w:.7});L(q([[118,180],[118,168]]),{w:.8})}}
+  function icon(m){const x=N(m.x),y=N(m.y,50),s=N(m.size,1,.4,3),A=p=>p.map(v=>[x+v[0]*s,y+v[1]*s]);
+    if(Object.hasOwn(PROPS,m.icon)){for(const q of PROPS[m.icon])q[0]==='o'?L(el(x+q[1]*s,y+q[2]*s,q[3]*s,q[4]*s),{z:1,f:q[5]}):L(A(q[0]),{z:q[1]?1:0,f:q[1]||'',...q[2]});return}
+    const star=n=>Array.from({length:n*2},(_,j)=>{const q=j%2?4.5:10,t=j*Math.PI/n-1.57;return[Math.cos(t)*q,Math.sin(t)*q]});
+    ({heart:()=>L(A([[0,9],[-9,0],[-6,-7],[0,-3],[6,-7],[9,0]]),{z:1,f:'col'}),star:()=>L(A(star(5)),{z:1,sharp:1,f:'col'}),
+      note:()=>{L(A([[4,-10],[4,7]]));L(A([[4,-10],[11,-5]]));L(el(x,y+8*s,4.5*s,3.5*s,8),{z:1,f:'ink'})},
+      spark:()=>{for(const a of[-2.4,-1.57,-.74])L(A([[Math.cos(a)*8,Math.sin(a)*8],[Math.cos(a)*17,Math.sin(a)*17]]),{w:.9})},
+      rain:()=>L(A([[2,-7],[-2,7]]),{w:.8}),
+      cloud:()=>L(A([[-22,8],[-24,-1],[-14,-5],[-8,-14],[5,-13],[10,-5],[21,-4],[22,7]]),{z:1,f:'paper'}),
+      moon:()=>L(A([[5,-15],[-4,-13],[-11,-6],[-12,3],[-7,11],[2,15],[11,11],[14,6],[7,7],[0,3],[-2,-5],[1,-11]]),{z:1,f:'col'}),
+      sun:()=>{L(el(x,y,11*s),{z:1,f:'col'});for(let j=0;j<8;j++){const a=j*.785;L(A([[Math.cos(a)*16,Math.sin(a)*16],[Math.cos(a)*21,Math.sin(a)*21]]),{w:.8})}}}[m.icon]||(()=>{}))()}
+  // Soft backdrop behind the scene, drawn without outlines
+  function back(b){const B1=tone?TINT:B0,S=(p,c,sharp)=>put(sharp?poly(p,1):cr(p,1),'none',0,c),wob=(x,y,a)=>el(x,y,a,a,14).map(q=>[q[0]+(R()-.5)*7,q[1]+(R()-.5)*7]);
+    ({circle:()=>S(wob(100,98,82),C1),
+      halftone:()=>{S(wob(108,92,74),C1);dots(el(82,112,66,66,24),B1+'55',8,3.6)},
+      rays:()=>{for(let j=0;j<12;j++){const a=j*.5236-.12,g=t=>[100+Math.cos(t)*92,100+Math.sin(t)*92];S([[100,100],g(a),g(a+.27)],C1,1)}},
+      hills:()=>{S(el(148,52,24),B1+'66');S([[8,181],[8,128],[40,104],[84,122],[124,100],[166,112],[192,132],[192,181]],C1);S([[8,181],[8,156],[56,140],[110,156],[160,142],[192,156],[192,181]],col+'44')},
+      sea:()=>{S(el(100,104,46),B1+'55');for(const[y,c]of[[112,C1],[134,col+'44'],[156,col+'66']])S([[8,184],...Array.from({length:10},(_,j)=>[8+j*20.4,y+(j%2?5:-5)]),[192,184]],c)},
+      night:()=>{S([[10,12],[190,10],[191,182],[9,181]],C1,1);for(let j=0;j<22;j++)S(el(16+R()*168,16+R()*92,1+R()*1.5,undefined,6),j%3?'#fff':B1);S(A2(),B1+'88')},
+      city:()=>{let x=8;const h=[62,96,74,118,84,104,60];h.forEach((v,j)=>{S([[x,181],[x,181-v],[x+25,181-v],[x+25,181]],j%2?C1:col+'33',1);x+=26.4})},
+      room:()=>{S([[12,24],[188,22],[189,181],[11,181]],C1,1);S([[8,160],[192,160],[192,183],[8,183]],B1+'44',1)},
+      rain:()=>{S(wob(100,98,82),C1);for(let j=0;j<20;j++){const x=16+R()*168,y=14+R()*130;put(`M${f1(x)} ${f1(y)}l-3 10`,col,1.6/k,'',1)}},
+      snow:()=>{S(wob(100,98,82),C1);for(let j=0;j<26;j++)S(el(14+R()*172,12+R()*150,1.6+R()*2,undefined,7),j%4?'#fff':col+'88')},
+      confetti:()=>{S(wob(100,104,74),C1);for(let j=0;j<30;j++){const t=R()*6.28,q=66+R()*28,x=100+Math.cos(t)*q,y=92+Math.sin(t)*q*.9,u=R()*3;put(`M${f1(x)} ${f1(y)}l${f1(Math.cos(u)*6)} ${f1(Math.sin(u)*6)}`,j%2?col:B1,2.8/k,'',1)}}}[b]||(()=>{}))()}
+  const A2=()=>[[160,24],[150,28],[146,40],[152,52],[165,55],[174,49],[163,46],[157,37]];
+  if(v2&&typeof d.bg==='string')back(d.bg);
+  const F={color:'col',paper:'paper',ink:'ink',...(v2&&{color2:'col2',soft:'soft',dots:'dots',stripes:'stripes'})};
+  for(const m of(Array.isArray(d?.items)?d.items:[]).slice(0,30)){if(!m||typeof m!=='object')continue;
+    if(m.man)man(m);else if(m.pet)pet(m);else if(m.icon)icon(m);
+    else if(Array.isArray(m.oval)){const[x,y,a,b]=m.oval;L(el(N(x),N(y),N(a,10,1,100),N(b,N(a,10,1,100),1,100)),{z:1,f:F[m.fill]||'',w:N(m.w,1,.4,2)})}
+    else if(Array.isArray(m.line)&&m.line.length>1)L(m.line.slice(0,40).map(p=>P2(p)),{z:m.close?1:0,f:m.close?F[m.fill]||'':'',sharp:m.sharp?1:0,w:N(m.w,1,.4,2)})}
+  return`<svg viewBox="0 0 200 200" aria-hidden="true">${o}</svg>`;
+}
+
+
+
+;Object.assign(globalThis,{bean,PAL});
+
+// 預先畫好的情境庫。每個情境是一個函式：收到日記裡抓出的線索 s，回傳和 AI 畫圖同一種 JSON 的 items。
+// s = {who, hair, kid, pet, mood, drink}；who 為 null 代表日記裡只有自己。
+(function (root) {
+  const box = (a, b, c, d, fill = 'paper', w = 1) => ({ line: [[a, b], [c, b], [c, d], [a, d]], close: true, sharp: true, fill, w });
+  const shape = (p, fill = 'paper', o = {}) => ({ line: p, close: true, fill, ...o });
+  const ln = (p, w = 1, o = {}) => ({ line: p, w, ...o });
+  const ic = (icon, x, y, size = 1) => ({ icon, x, y, size });
+  const oval = (x, y, a, b, fill = 'none', w = 1) => ({ oval: [x, y, a, b], fill, w });
+  const G = (a = 8, b = 192) => ln([[a, 181], [b, 181]], .8);
+  // 站姿：z 是大小，x 是中心
+  const st = (x, z = 1, o = {}) => ({ man: 'me', size: z, head: [x, 180 - 82 * z], hip: [x, 180 - 40 * z], hands: [[x - 24 * z, 180 - 52 * z], [x + 24 * z, 180 - 52 * z]], feet: [[x - 10 * z, 180], [x + 10 * z, 180]], look: 0, mood: 'smile', ...o });
+  const sit = (x, d = 1, o = {}) => ({ man: 'me', head: [x, 94], hip: [x - d * 2, 138], hands: [[x - 16, 126], [x + 16, 126]], feet: [[x + d * 32, 179], [x + d * 42, 179]].sort((a, b) => a[0] - b[0]), look: d, mood: 'smile', ...o });
+  const pal = (s, m) => ({ ...m, man: 'other', hair: s.hair || 'short' }); // 日記裡的另一個人
+  const stool = x => [box(x - 16, 145, x + 16, 150, 'color2'), ln([[x - 11, 150], [x - 13, 180]]), ln([[x + 11, 150], [x + 13, 180]])];
+  const windowAt = (a, b, c, d) => [box(a, b, c, d, 'paper', .9), ln([[(a + c) / 2, b], [(a + c) / 2, d]], .7, { sharp: true }), ln([[a, (b + d) / 2], [c, (b + d) / 2]], .7, { sharp: true })];
+  const table = (a, c, y = 128, fill = 'color') => [box(a, y, c, y + 7, fill), ln([[a + 8, y + 7], [a + 6, 180]]), ln([[c - 8, y + 7], [c - 6, 180]])];
+  const bed = () => [box(16, 88, 24, 176, 'color2'), box(20, 136, 184, 164, 'paper'), ln([[24, 164], [24, 180]], 1.3), ln([[180, 164], [180, 180]], 1.3), shape([[28, 122], [58, 118], [64, 134], [30, 137]], 'soft')];
+
+  const S = {
+    cafe: { k: '咖啡 拿鐵 手搖 奶茶 珍奶 飲料 下午茶 茶 咖啡廳 咖啡店 熱可可', bg: 'room', f: s => s.who
+      ? [...stool(42), ...stool(160), sit(42, 1, { mood: s.mood, hands: [[56, 122], [82, 116]] }), pal(s, sit(160, -1, { mood: 'laugh', hands: [[120, 116], [146, 122]] })), ...table(68, 134), ic('cup', 86, 115, .95), ic('cup', 118, 115, .95), ic('heart', 101, 56, .9), G()]
+      : [...windowAt(112, 26, 180, 84), ic('sun', 163, 42, .55), ...stool(52), sit(52, 1, { mood: s.mood, hands: [[72, 122], [98, 112]] }), ...table(80, 176), ic('cup', 114, 111, 1.35), ic('flower', 158, 107, .8), G()] },
+    stall: { k: '早餐 早餐店 老闆 老闆娘 阿姨 店員 攤 攤販 便當 便當店 加蛋 老樣子 小吃 市場 夜市 多送 招待 請我吃', bg: 'circle', need: 1, f: s => [
+      pal({ hair: s.hair || 'bun' }, { head: [142, 84], hip: [142, 124], hands: [[104, 104], [168, 108]], feet: [[138, 132], [146, 132]], look: -1, mood: 'laugh' }),
+      ln([[92, 46], [92, 124]]), ln([[190, 46], [190, 124]]), { line: [[90, 26], [188, 26], [193, 46], [84, 46]], close: true, sharp: true, fill: 'stripes' }, box(86, 124, 192, 180, 'color'), box(98, 136, 180, 168, 'paper', .7), ic(s.food || 'bowl', 104, 100, .85),
+      st(42, 1, { hands: [[18, 84], [78, 104]], look: 1, mood: s.mood === 'smile' ? 'wow' : s.mood }), ic('heart', 50, 52), G(8, 84)] },
+    noodles: { k: '拉麵 牛肉麵 湯 熱湯 火鍋 麵 粥 宵夜 晚餐 午餐 好吃 吃到 美食 餐廳 水餃 咖哩 滷肉飯 便當', bg: 'halftone', f: s => [
+      { man: 'me', size: 1.55, head: [100, 78], hip: [100, 150], hands: [[52, 132], [150, 112]], feet: [[92, 160], [108, 160]], look: 0, mood: s.mood === 'smile' ? 'laugh' : s.mood }, ln([[8, 176], [192, 176]], 1.2), ic('bowl', 100, 146, 2.4), ln([[146, 116], [118, 134]], 1), ln([[152, 118], [124, 138]], 1), ic('heart', 164, 52, 1), ic('heart', 38, 66, .7)] },
+    birthday: { k: '生日 蛋糕 慶生 壽星 驚喜 甜點 許願 蠟燭', bg: 'confetti', f: s => [
+      ic('cake', 100, 134, 2.3), st(38, 1, { hands: [[14, 78], [62, 82]], mood: s.mood === 'smile' ? 'happycry' : s.mood, look: 1, wear: 'party' }), pal(s, st(166, .95, { hands: [[140, 84], [188, 76]], mood: 'laugh', look: -1, wear: 'party' })), G()] },
+    cook: { k: '煮 煮飯 做菜 下廚 炒 烤 廚房 料理 媽媽煮 親手做 烘焙 餅乾', bg: 'room', f: s => [
+      box(92, 128, 190, 180, 'color'), box(104, 142, 140, 172, 'paper', .7), ln([[150, 150], [180, 150]], .7), shape([[112, 100], [172, 100], [168, 127], [116, 127]], 'color2', { sharp: true }), ln([[108, 100], [176, 100]], 1.3), ln([[130, 88], [126, 76], [132, 64]], .8), ln([[150, 88], [146, 76], [152, 64]], .8),
+      ...(s.who ? [pal(s, st(66, 1, { hands: [[52, 124], [116, 98]], look: 1, mood: 'smile' })), st(26, .8, { look: 1, mood: 'wow', hands: [[8, 96], [46, 104]] })] : [st(62, 1, { hands: [[38, 128], [122, 92]], look: 1, mood: s.mood })]), ic('heart', 92, 44, .8), G()] },
+    familymeal: { k: '一起吃 吃飯 聚餐 圍爐 團圓 家人 全家 年夜飯 回家吃飯 大家', bg: 'room', need: 0, f: s => [
+      ln([[100, 8], [100, 32]], .8), shape([[82, 48], [90, 32], [110, 32], [118, 48]], 'color', { sharp: true }),
+      pal(s, { head: [100, 82], hip: [100, 124], hands: [[80, 118], [122, 118]], feet: [[92, 140], [108, 140]], look: -1, mood: 'laugh' }), { man: 'me', head: [42, 88], hip: [42, 130], hands: [[24, 112], [68, 116]], feet: [[34, 180], [50, 180]], look: 1, mood: s.mood }, { man: 'other', hair: 'bun', head: [158, 88], hip: [158, 130], hands: [[132, 116], [176, 112]], feet: [[150, 180], [166, 180]], look: -1, mood: 'calm' },
+      oval(100, 134, 74, 15, 'dots'), ln([[100, 149], [100, 176]], 1.4), ln([[80, 180], [100, 174], [120, 180]], 1.2), ic('bowl', 100, 122, .8), ic('cup', 62, 126, .6), ic('cup', 138, 126, .6), G()] },
+    catlap: { k: '貓 貓咪 貓貓 主子 喵 呼嚕', bg: 'room', f: s => [
+      shape([[28, 180], [24, 126], [36, 90], [62, 90], [68, 140], [150, 140], [168, 150], [168, 180]], 'color'), ...windowAt(124, 22, 184, 76), { man: 'me', head: [84, 82], hip: [80, 136], hands: [[74, 124], [116, 112]], feet: [[142, 178], [154, 178]], look: 1, mood: s.mood === 'sad' ? 'calm' : s.mood },
+      shape([[92, 138], [96, 122], [112, 116], [128, 120], [136, 134], [126, 142], [104, 142]], 'paper'), { line: [[118, 128], [117, 104], [125, 111], [133, 111], [141, 104], [140, 128], [129, 135]], close: true, sharp: true, fill: 'color2' }, ln([[121, 120], [124, 122], [127, 120]], .7), ln([[131, 120], [134, 122], [137, 120]], .7), ln([[127, 126], [129, 128], [131, 126]], .6), ln([[96, 136], [84, 140], [82, 152], [90, 156]], 1.3), ic('heart', 112, 78, .7), G()] },
+    pet: { k: '狗 狗狗 毛小孩 遛狗 柴犬 汪 搖尾巴 寵物', bg: 'hills', f: s => [
+      ic('tree', 170, 138, 1.45), st(56, 1, { hands: [[30, 112], [86, 120]], feet: [[40, 180], [72, 178]], look: 1, mood: s.mood === 'smile' ? 'laugh' : s.mood }), ln([[86, 120], [106, 150], [124, 150]], .8), { pet: s.pet || 'dog', x: 132, y: 180, look: -1 }, ic('heart', 112, 92, .8), G()] },
+    umbrella: { k: '傘 雨傘 撐傘 淋雨 下雨 大雨 躲雨', bg: 'rain', f: s => s.who
+      ? [ic('umbrella', 102, 74, 2.6), st(74, .95, { hands: [[56, 132], [100, 122]], look: 1, mood: s.mood }), pal(s, st(130, .95, { hands: [[104, 118], [150, 132]], look: -1, mood: 'smile' })), oval(100, 183, 70, 5, 'color2', .7)]
+      : [ic('umbrella', 124, 74, 2.3), st(92, 1, { hands: [[66, 110], [124, 120]], feet: [[74, 176], [106, 180]], look: 1, mood: s.mood }), oval(70, 183, 26, 4, 'color2', .7), oval(134, 183, 20, 3, 'color2', .7)] },
+    rainwindow: { k: '雨聲 窗外 窗邊 發呆 躺平 安靜 放空 獨處 休息', bg: 'room', f: s => [
+      box(66, 22, 186, 122, 'paper'), ln([[126, 22], [126, 122]], .8, { sharp: true }), ic('cloud', 100, 48, .9), ic('cloud', 156, 60, .7), ...[[88, 76], [104, 90], [146, 84], [166, 96], [92, 106]].map(p => ic('rain', p[0], p[1], .9)), box(60, 122, 192, 130, 'color2'), ic('flower', 168, 101, .85),
+      { man: 'me', head: [44, 92], hip: [42, 140], hands: [[34, 122], [76, 116]], feet: [[70, 179], [82, 179]], look: 1, mood: 'calm' }, box(20, 146, 62, 180, 'color'), ic('cup', 84, 110, .85), G()] },
+    park: { k: '散步 公園 陽光 太陽 樹 天氣 微風 曬太陽 走路 草地 藍天 出太陽 鳥', bg: 'hills', f: s => [
+      ic('sun', 158, 40, 1.1), ic('cloud', 96, 34, .8), ic('tree', 34, 130, 1.7), ...(s.who ? [st(88, .95, { hands: [[66, 122], [110, 134]], feet: [[72, 180], [100, 176]], look: 1, mood: s.mood }), pal(s, st(138, .95, { hands: [[112, 134], [160, 118]], feet: [[126, 178], [152, 180]], look: -1, mood: 'laugh' }))] : [st(112, 1.05, { hands: [[82, 74], [144, 76]], feet: [[94, 180], [128, 174]], look: 1, mood: s.mood === 'smile' ? 'calm' : s.mood })]), ic('flower', 176, 166, .6), G()] },
+    sea: { k: '海 海邊 沙灘 夕陽 日落 浪 看海 黃昏 晚霞', bg: 'sea', f: s => [
+      ic('sun', 142, 72, 1.7), ln([[24, 42], [32, 36], [38, 42], [46, 36], [54, 42]], .8), ln([[70, 58], [76, 53], [81, 58], [87, 53], [93, 58]], .7), shape([[8, 182], [40, 168], [110, 164], [192, 174], [192, 190], [8, 190]], 'color2', { w: .8 }),
+      { man: 'me', back: true, head: [66, 98], hip: [66, 142], hands: [[46, 164], [88, 156]], feet: [[52, 172], [82, 172]] }, ...(s.who ? [pal(s, { back: true, head: [112, 100], hip: [112, 142], hands: [[90, 156], [132, 164]], feet: [[98, 172], [126, 172]] })] : [])] },
+    mountain: { k: '爬山 山頂 登山 步道 百岳 山上 爬到 健行 風景', bg: 'rays', f: s => [
+      { line: [[8, 181], [50, 132], [74, 144], [104, 110], [134, 112], [160, 148], [192, 181]], close: true, sharp: true, fill: 'dots' }, ic('cloud', 40, 70, 1), ic('cloud', 168, 90, .8), { man: 'me', size: .95, head: [116, 48], hip: [116, 87], hands: [[80, 30], [152, 28]], feet: [[106, 111], [128, 112]], look: -1, mood: 'laugh', wear: 'scarf' }, ln([[86, 111], [86, 62]], 1), { line: [[86, 62], [62, 70], [86, 79]], close: true, sharp: true, fill: 'color2' }] },
+    stars: { k: '星星 星空 月亮 夜晚 夜空 流星 月光 晚上散步 賞月 中秋', bg: 'night', f: s => [
+      ic('star', 52, 40, .8), ic('star', 112, 28, .6), ic('star', 84, 66, .5), ln([[136, 74], [112, 88]], .7), ic('star', 140, 71, .8), shape([[8, 182], [8, 156], [60, 142], [130, 144], [192, 158], [192, 182]], 'color'),
+      { man: 'me', back: true, head: [78, 100], hip: [76, 138], hands: [[52, 146], [100, 146]], feet: [[64, 158], [92, 158]] }, ...(s.who ? [pal(s, { back: true, head: [124, 102], hip: [124, 140], hands: [[102, 146], [146, 148]], feet: [[112, 160], [138, 160]] })] : [])] },
+    transit: { k: '捷運 公車 火車 高鐵 電車 讓座 通勤 座位 上班路上 趕上 司機 車站', bg: 'city', f: s => [
+      { line: [[10, 32], [184, 32], [192, 44], [192, 164], [10, 164]], close: true, sharp: true, fill: 'color' }, box(22, 48, 88, 108, 'paper'), box(98, 48, 180, 108, 'paper'), ln([[10, 146], [192, 146]], .8), oval(48, 168, 13, 13, 'paper'), oval(150, 168, 13, 13, 'paper'), oval(48, 168, 4, 4, 'ink'), oval(150, 168, 4, 4, 'ink'),
+      { man: 'me', size: .9, head: [56, 80], hip: [56, 104], hands: [[34, 70], [78, 72]], feet: [[52, 106], [60, 106]], look: 1, mood: s.mood }, ...(s.who ? [pal(s, { size: .9, head: [136, 80], hip: [136, 104], hands: [[112, 70], [158, 96]], feet: [[132, 106], [140, 106]], look: -1, mood: 'smile' })] : [ic('sun', 158, 66, .6)]), box(10, 108, 192, 122, 'color2'), G()] },
+    ride: { k: '載我 接我 開車 機車 順路 送我回家 兜風 搭便車 來接', bg: 'city', f: s => [
+      pal(s, { size: .8, head: [112, 92], hip: [110, 124], hands: [[96, 116], [136, 118]], feet: [[106, 126], [114, 126]], look: 1, mood: 'smile' }), { man: 'me', size: .8, head: [70, 92], hip: [70, 124], hands: [[50, 74], [88, 112]], feet: [[66, 126], [74, 126]], look: 1, mood: s.mood === 'smile' ? 'laugh' : s.mood },
+      { line: [[16, 118], [176, 118], [188, 134], [188, 160], [12, 160]], close: true, sharp: true, fill: 'color' }, ln([[92, 120], [92, 158]], .7), ln([[138, 118], [152, 90]], 1), oval(46, 162, 16, 16, 'paper'), oval(152, 162, 16, 16, 'paper'), oval(46, 162, 5, 5, 'ink'), oval(152, 162, 5, 5, 'ink'), oval(183, 138, 4, 5, 'color2', .8), ln([[8, 100], [28, 100]], .7), ln([[4, 110], [22, 110]], .7), G()] },
+    bike: { k: '腳踏車 單車 ubike YouBike 騎車 騎腳踏車', bg: 'hills', f: s => [
+      oval(56, 156, 24, 24, 'paper'), oval(146, 156, 24, 24, 'paper'), ln([[56, 156], [84, 120], [130, 122], [98, 156], [56, 156]], 1.2, { sharp: true }), ln([[84, 120], [98, 156]], 1.2), ln([[146, 156], [128, 106], [140, 102]], 1.2, { sharp: true }), ln([[74, 116], [94, 116]], 1.6), { man: 'me', head: [94, 62], hip: [84, 108], hands: [[136, 100], [140, 102]], feet: [[92, 164], [108, 150]], look: 1, mood: 'laugh', wear: 'scarf' }, ln([[14, 84], [40, 84]], .7), ln([[8, 100], [32, 100]], .7), G()] },
+    call: { k: '電話 打電話 視訊 通話 打來 聽到聲音 遠方 遠距', bg: 'none', f: s => [
+      { line: [[8, 14], [104, 14], [88, 184], [8, 184]], close: true, sharp: true, fill: 'soft', w: .6 }, { line: [[112, 14], [192, 14], [192, 184], [96, 184]], close: true, sharp: true, fill: 'dots', w: .6 }, st(46, 1, { hands: [[28, 130], [66, 98]], look: 1, mood: s.mood === 'smile' ? 'calm' : s.mood }), ic('phone', 68, 94, .75), pal(s, st(150, 1, { hands: [[130, 98], [168, 130]], look: -1, mood: 'laugh' })), ic('phone', 128, 94, .75), ic('heart', 100, 52, 1.3), ln([[70, 70], [82, 58]], .7), ln([[118, 58], [128, 70]], .7), G()] },
+    message: { k: '訊息 傳訊息 LINE 簡訊 回覆 留言 貼圖 私訊 照片', bg: 'circle', f: s => [
+      box(104, 30, 178, 164, 'paper', 1.3), box(111, 42, 171, 148, 'soft', .7), shape([[118, 54], [152, 54], [152, 76], [130, 76], [122, 84], [123, 76], [118, 76]], 'color', { sharp: true }), shape([[130, 96], [164, 96], [164, 118], [160, 118], [161, 126], [152, 118], [130, 118]], 'color2', { sharp: true }), ic('heart', 135, 65, .7), oval(141, 156, 3, 3), st(58, 1, { hands: [[34, 126], [100, 90]], look: 1, mood: s.mood === 'smile' ? 'wow' : s.mood }), G()] },
+    desk: { k: '報告 讀書 念書 作業 功課 論文 加班 趕工 專題 寫程式 程式 熬夜 電腦 工作 準備考試 進度 bug', bg: 'room', f: s => [
+      ic('moon', 164, 42, .9), ...stool(54), ic('laptop', 124, 114, 1.4), ln([[92, 134], [76, 126]], .1), sit(54, 1, { mood: s.mood, hands: [[78, 124], [94, 120]] }), ...table(74, 186, 134), ic('cup', 172, 124, .75), ic('spark', 124, 82, .8), G()] },
+    success: { k: '考過 通過 錄取 及格 第一名 得獎 完成 成功 終於 做到 過關 上榜 比賽 贏', bg: 'rays', f: s => [
+      { man: 'me', head: [100, 84], hip: [100, 126], hands: [[70, 58], [128, 54]], feet: [[76, 150], [126, 146]], look: 0, mood: s.mood === 'smile' ? 'laugh' : s.mood }, ic('trophy', 136, 36, 1.25), ic('star', 40, 52, 1), ic('star', 30, 104, .7), ic('star', 172, 102, .8), oval(100, 180, 34, 4, 'color2', .7)] },
+    stage: { k: '上台 演講 簡報 發表 表演 演出 掌聲 台上 口試 提案', bg: 'none', f: s => [
+      { line: [[84, 8], [116, 8], [160, 156], [40, 156]], close: true, sharp: true, fill: 'soft', w: .5 }, { line: [[8, 8], [38, 8], [26, 80], [8, 150]], close: true, fill: 'color' }, { line: [[162, 8], [192, 8], [192, 150], [174, 80]], close: true, fill: 'color' }, box(20, 154, 180, 184, 'color2'), { man: 'me', head: [100, 72], hip: [100, 114], hands: [[70, 60], [126, 92]], feet: [[88, 153], [112, 153]], look: 0, mood: s.mood === 'smile' ? 'laugh' : s.mood }, ln([[126, 152], [126, 90]], .9), oval(126, 86, 5, 6, 'ink'), ...[38, 72, 106, 140, 168].map(x => oval(x, 188, 12, 13, 'paper'))] },
+    reading: { k: '書 看書 小說 圖書館 閱讀 書店 漫畫 繪本 故事', bg: 'night', f: s => [
+      { line: [[24, 140], [96, 110], [176, 132], [104, 168]], close: true, sharp: true, fill: 'paper', w: 1.2 }, { line: [[24, 140], [104, 168], [176, 132], [176, 142], [104, 180], [24, 150]], close: true, sharp: true, fill: 'color' }, ln([[96, 110], [104, 168]], .8), ln([[44, 138], [88, 122]], .6), ln([[56, 145], [94, 131]], .6), { man: 'me', size: .9, head: [92, 74], hip: [92, 112], hands: [[72, 108], [118, 102]], feet: [[116, 132], [128, 130]], look: 1, mood: s.mood }, ic('book', 126, 94, .8), ic('star', 40, 52, .8), ic('star', 66, 28, .5)] },
+    music: { k: '音樂 歌 聽歌 耳機 演唱會 唱歌 吉他 鋼琴 樂團 KTV', bg: 'halftone', f: s => [
+      { man: 'me', size: 1.7, head: [100, 88], hip: [100, 162], hands: [[58, 92], [142, 92]], feet: [[88, 190], [112, 190]], look: 0, mood: 'calm', wear: 'headphones' }, ic('note', 38, 54, 1.4), ic('note', 164, 44, 1.7), ic('note', 172, 120, 1), ic('star', 34, 112, .8), ln([[14, 150], [28, 142], [42, 154], [56, 146]], 1)] },
+    tv: { k: '電影 影集 追劇 電視 看劇 動畫 Netflix 首映', bg: 'room', f: s => [
+      ic('tv', 100, 64, 2.1), ic('heart', 100, 58, 1.6), shape([[22, 184], [22, 142], [34, 132], [166, 132], [178, 142], [178, 184]], 'color'), { man: 'me', back: true, head: [s.who ? 74 : 100, 124], hip: [s.who ? 74 : 100, 156], hands: [[s.who ? 60 : 78, 150], [s.who ? 92 : 122, 150]], feet: [[70, 170], [80, 170]] }, ...(s.who ? [pal(s, { back: true, head: [126, 124], hip: [126, 156], hands: [[108, 150], [142, 150]], feet: [[122, 170], [130, 170]] })] : []), shape([[22, 186], [22, 152], [178, 152], [178, 186]], 'stripes', { sharp: true })] },
+    gift: { k: '禮物 送我 收到 包裹 驚喜 交換禮物 聖誕 紀念品 伴手禮', bg: 'confetti', f: s => [
+      ...(s.who ? [pal(s, st(160, 1, { hands: [[132, 118], [180, 120]], look: -1, mood: 'smile' })), ic('gift', 100, 112, 1.6), st(42, 1, { hands: [[22, 94], [72, 120]], look: 1, mood: s.mood === 'smile' ? 'wow' : s.mood })] : [ic('gift', 124, 134, 2.5), st(54, 1, { hands: [[28, 82], [84, 90]], look: 1, mood: s.mood === 'smile' ? 'wow' : s.mood })]), ic('spark', 102, 66, 1), G()] },
+    hug: { k: '擁抱 抱抱 抱住 抱我 安慰 陪我 陪伴 難過 哭 委屈 沮喪 低落 支持 想念 失戀 吵架 和好', bg: 'circle', need: 1, f: s => [
+      pal(s, { size: 1.25, head: [124, 78], hip: [120, 130], hands: [[66, 116], [80, 134]], feet: [[112, 180], [134, 180]], look: -1, mood: 'calm' }), { man: 'me', size: 1.1, head: [80, 92], hip: [84, 136], hands: [[112, 122], [128, 116]], feet: [[72, 180], [92, 180]], look: 1, mood: s.mood === 'sad' ? 'sad' : 'happycry' }, ln([[126, 104], [104, 118], [78, 116]], 1.1), ic('heart', 100, 38, 1.5), G()] },
+    sick: { k: '生病 感冒 發燒 看醫生 醫院 護理師 醫生 吃藥 身體 手術 照顧 痊癒 康復 診所', bg: 'room', f: s => [
+      ...bed(), { man: 'me', head: [50, 116], hip: [100, 126], hands: [[66, 134], [84, 134]], feet: [[142, 130], [146, 136]], look: 0, mood: 'calm' }, shape([[66, 130], [82, 114], [130, 112], [180, 126], [184, 152], [70, 152]], 'color'), ...(s.who ? [pal(s, st(148, 1, { hands: [[112, 98], [166, 130]], look: -1, mood: 'smile', feet: [[140, 150], [156, 150]], hip: [148, 134], head: [148, 88] })), ic('cup', 108, 88, .9), shape([[118, 122], [150, 118], [180, 126], [184, 152], [120, 152]], 'color', { w: .8 })] : [ic('cup', 160, 98, 1), ic('heart', 104, 80, .9)]), G()] },
+    sleep: { k: '睡 睡覺 睡到 午睡 補眠 賴床 自然醒 床 棉被 被窩 做夢 早睡', bg: 'night', f: s => [
+      ...bed(), { man: 'me', head: [52, 116], hip: [100, 126], hands: [[66, 134], [84, 134]], feet: [[142, 130], [146, 136]], look: 0, mood: 'calm' }, shape([[68, 132], [84, 114], [130, 110], [180, 126], [186, 156], [70, 154]], 'dots'), oval(74, 88, 3, 3, 'paper', .8), oval(84, 76, 5, 4.5, 'paper', .8), ic('cloud', 116, 52, 1.5), ic(s.pet ? 'heart' : 'star', 116, 53, .9), G()] },
+    run: { k: '跑步 運動 健身 慢跑 馬拉松 流汗 瑜珈 重訓 公里', bg: 'city', f: s => [
+      { man: 'me', head: [118, 74], hip: [104, 118], hands: [[72, 106], [146, 92]], feet: [[62, 146], [138, 172]], look: 1, mood: s.mood === 'smile' ? 'laugh' : s.mood, wear: 'none' }, ln([[22, 82], [56, 82]], .8), ln([[14, 104], [48, 104]], .8), ln([[26, 126], [50, 126]], .8), ic('spark', 160, 54, .8), oval(108, 182, 40, 3, 'color2', .7)] },
+    ball: { k: '籃球 打球 球場 排球 羽球 足球 棒球 桌球 隊友 球隊', bg: 'halftone', f: s => [
+      ln([[176, 180], [176, 42], [164, 42]], 1.4, { sharp: true }), box(154, 20, 164, 62, 'paper'), oval(142, 58, 15, 4, 'none', 1.3), ln([[128, 60], [134, 80], [150, 80], [156, 60]], .8), { man: 'me', head: [76, 84], hip: [70, 126], hands: [[52, 104], [104, 54]], feet: [[48, 152], [90, 158]], look: 1, mood: 'laugh' }, oval(112, 40, 13, 13, 'color'), ln([[100, 38], [112, 42], [124, 38]], .7), oval(72, 181, 28, 4, 'color2', .7)] },
+    stranger: { k: '陌生人 路人 撿到 幫我 幫忙 問路 指路 扶 拾金不昧 借我 好心 熱心 還給我 錢包', bg: 'city', need: 1, f: s => [
+      st(54, 1, { hands: [[30, 100], [82, 116]], look: 1, mood: s.mood === 'smile' ? 'wow' : s.mood }), pal(s, { head: [142, 88], hip: [148, 130], hands: [[104, 114], [170, 122]], feet: [[132, 180], [164, 178]], look: -1, mood: 'smile' }), ic('bag', 98, 110, .95), ic('spark', 98, 74, .9), G()] },
+    letter: { k: '卡片 信 寫信 紙條 謝謝你 道謝 感謝 稱讚 誇 鼓勵 好話 肯定', bg: 'circle', f: s => [
+      ic('letter', 124, 84, 2.9), ic('heart', 124, 96, 1.4), st(52, 1, { hands: [[28, 84], [86, 104]], look: 1, mood: s.mood === 'smile' ? 'happycry' : s.mood }), ic('star', 178, 36, .7), ic('heart', 40, 54, .7), G()] },
+    plant: { k: '花 開花 植物 盆栽 種 發芽 澆水 花店 花束 櫻花 多肉', bg: 'circle', f: s => [
+      ic('flower', 134, 82, 3), { line: [[108, 128], [162, 128], [154, 180], [116, 180]], close: true, sharp: true, fill: 'stripes' }, st(54, 1, { hands: [[30, 126], [92, 104]], look: 1, mood: s.mood === 'smile' ? 'wow' : s.mood }), ...[[104, 116], [110, 124]].map(p => ic('rain', p[0], p[1], .4)), ic('sun', 34, 36, .8), G()] },
+    clean: { k: '打掃 整理 收拾 乾淨 洗衣服 洗碗 房間 掃地 倒垃圾 家事 斷捨離', bg: 'room', f: s => [
+      ...windowAt(118, 28, 180, 82), st(74, 1, { hands: [[60, 112], [98, 124]], feet: [[58, 180], [90, 178]], look: 1, mood: s.mood === 'smile' ? 'calm' : s.mood }), ln([[52, 92], [124, 164]], 1.4), { line: [[116, 158], [130, 150], [154, 176], [126, 180]], close: true, sharp: true, fill: 'color' }, ic('spark', 160, 128, .8), ic('star', 34, 60, .7), ic('star', 174, 112, .5), G()] },
+    kid: { k: '小孩 孩子 女兒 兒子 寶寶 姪子 外甥 學生 小朋友 幼稚園 弟弟 妹妹', bg: 'confetti', need: 1, f: s => [
+      { man: 'me', head: [76, 106], hip: [70, 142], hands: [[52, 126], [112, 124]], feet: [[50, 178], [88, 180]], look: 1, mood: s.mood }, { man: 'other', hair: s.hair || 'short', size: .7, head: [138, 98], hip: [138, 128], hands: [[114, 122], [160, 78]], feet: [[126, 152], [152, 148]], look: -1, mood: 'laugh' }, ic('balloon', 164, 54, 1.4), oval(140, 180, 22, 3, 'color2', .7), G()] },
+    elder: { k: '阿嬤 阿公 奶奶 爺爺 外婆 外公 長輩 聊天 回老家 故事 以前的事', bg: 'hills', need: 1, f: s => [
+      ic('tree', 168, 104, 2.6), box(30, 136, 144, 143, 'color2'), box(30, 112, 144, 118, 'color2'), ln([[40, 143], [40, 180]], 1.3), ln([[134, 143], [134, 180]], 1.3), pal(s, { head: [116, 92], hip: [116, 134], hands: [[94, 118], [132, 126]], feet: [[106, 179], [118, 179]], look: -1, mood: 'laugh' }), { man: 'me', head: [58, 92], hip: [58, 134], hands: [[44, 126], [90, 120]], feet: [[54, 179], [68, 179]], look: 1, mood: s.mood }, ic('heart', 88, 54, 1), G()] },
+    self: { k: '自己 謝謝自己 撐過 勇敢 努力 堅持 放過自己 進步 改變 忍住 沒放棄', bg: 'rays', f: s => [
+      { man: 'me', size: 1.35, head: [100, 72], hip: [100, 126], hands: [[62, 116], [138, 116]], feet: [[80, 178], [122, 178]], look: 0, mood: s.mood === 'sad' ? 'happycry' : s.mood, wear: 'cape' }, ic('star', 36, 50, 1), ic('star', 166, 44, 1.2), ic('heart', 100, 22, .8), G()] },
+    travel: { k: '旅行 旅遊 出國 飛機 機場 日本 行李 出發 飯店 度假 民宿 台南 花蓮 京都', bg: 'hills', f: s => [
+      ic('plane', 138, 50, 1.9),  st(72, 1, { hands: [[44, 74], [102, 128]], feet: [[56, 180], [90, 176]], look: 1, mood: s.mood === 'smile' ? 'laugh' : s.mood }), box(110, 134, 150, 176, 'color2', 1.2), ln([[118, 134], [116, 116], [102, 116]], 1), ln([[122, 142], [122, 168]], .7), ln([[138, 142], [138, 168]], .7), oval(118, 179, 3, 3, 'ink'), oval(142, 179, 3, 3, 'ink'), G()] },
+    fireworks: { k: '煙火 跨年 倒數 燈會 節慶 過年 新年 聖誕夜 遊行', bg: 'night', f: s => [
+      ic('spark', 60, 40, 1.4), { line: [[60, 28], [66, 42], [80, 44], [69, 53], [73, 67], [60, 59], [47, 67], [51, 53], [40, 44], [54, 42]], close: true, sharp: true, fill: 'color' }, ic('star', 128, 44, 2), ic('star', s.who ? 98 : 40, 88, .8), ic('spark', 156, 82, .9), { man: 'me', back: true, head: [s.who ? 70 : 100, 112], hip: [s.who ? 70 : 100, 150], hands: [[s.who ? 46 : 70, 130], [s.who ? 96 : 130, 130]], feet: [[s.who ? 60 : 90, 180], [s.who ? 80 : 110, 180]] }, ...(s.who ? [pal(s, { back: true, size: s.kid ? .75 : 1, head: [130, s.kid ? 124 : 112], hip: [130, 150], hands: [[104, 134], [156, 112]], feet: [[120, 180], [140, 180]] })] : []), G()] },
+    team: { k: '同事 主管 同學 組員 學長 學姊 老師 教我 教授 討論 一起做 合作 開會 解決', bg: 'room', need: 1, f: s => [
+      box(74, 24, 184, 92, 'paper', 1.1), ln([[86, 78], [108, 62], [126, 68], [150, 42], [172, 46]], 1.2), ic('bulb', 100, 44, .8), pal(s, st(154, 1, { head: [160, 112], hip: [160, 148], hands: [[128, 80], [180, 144]], look: -1, mood: 'smile' })), st(52, 1, { hands: [[28, 118], [88, 112]], look: 1, mood: s.mood === 'smile' ? 'wow' : s.mood }), ic('laptop', 104, 124, 1), box(84, 137, 126, 143, 'color'), ln([[92, 143], [90, 180]]), ln([[118, 143], [120, 180]]), G()] },
+    idea: { k: '想到 靈感 點子 想通 突然懂 學會 學到 看懂 畫畫 創作 作品', bg: 'halftone', f: s => [
+      st(78, 1.1, { hands: [[52, 124], [114, 70]], look: 1, mood: 'wow' }), ic('bulb', 134, 56, 2.5), ic('spark', 134, 22, .8), ln([[96, 40], [84, 34]], .9), ln([[174, 60], [186, 58]], .9), ln([[164, 88], [174, 96]], .9), G()] },
+    game: { k: '遊戲 打電動 Switch 桌遊 手遊 玩 破關 連線', bg: 'room', f: s => [
+      ic('tv', 142, 66, 1.35), ic('star', 142, 62, 1.2), shape([[18, 180], [20, 148], [44, 138], [78, 144], [88, 180]], 'color2'), { man: 'me', head: [54, 92], hip: [52, 138], hands: [[68, 126], [84, 124]], feet: [[90, 178], [102, 178]], look: 1, mood: s.mood === 'smile' ? 'laugh' : s.mood }, { line: [[66, 120], [90, 118], [94, 130], [84, 128], [72, 130], [64, 132]], close: true, fill: 'color' }, ln([[92, 122], [116, 134], [140, 108]], .7), G()] },
+    bath: { k: '洗澡 泡澡 溫泉 熱水 泡腳 按摩 放鬆', bg: 'halftone', f: s => [
+      { man: 'me', head: [76, 88], hip: [84, 126], hands: [[40, 112], [122, 110]], feet: [[90, 140], [100, 140]], look: 0, mood: 'calm' }, { line: [[18, 114], [182, 114], [170, 164], [150, 172], [50, 172], [30, 164]], close: true, fill: 'color' }, ln([[12, 114], [188, 114]], 1.5), ln([[52, 172], [48, 182]], 1.3), ln([[148, 172], [152, 182]], 1.3), ...[[130, 104, 9], [148, 100, 7], [116, 106, 6], [156, 108, 6]].map(a => oval(a[0], a[1], a[2], a[2], 'paper', .8)), ln([[120, 78], [115, 64], [122, 50]], .8), ln([[144, 74], [139, 60], [146, 46]], .8)] },
+    calm: { k: '平凡 平靜 日常 普通 沒什麼 平安 今天', bg: 'circle', weak: 1, f: s => [
+      ...stool(100), { man: 'me', size: 1.15, head: [100, 82], hip: [100, 136], hands: [[82, 116], [118, 116]], feet: [[86, 180], [114, 180]], look: 0, mood: s.mood === 'smile' ? 'calm' : s.mood }, ic('cup', 100, 112, 1), ic('flower', 164, 152, 1.1), ic('cloud', 44, 46, .8), G()] },
+  };
+  root.SCENES = S;
+})(typeof window === 'undefined' ? globalThis : window);
+
+// 第二批情境：補第一輪測試配不到的，加上「通用圖」（配不到時用，不會畫錯內容）
+(function (root) {
+  const box = (a, b, c, d, fill = 'paper', w = 1) => ({ line: [[a, b], [c, b], [c, d], [a, d]], close: true, sharp: true, fill, w });
+  const shape = (p, fill = 'paper', o = {}) => ({ line: p, close: true, fill, ...o });
+  const ln = (p, w = 1, o = {}) => ({ line: p, w, ...o }), ic = (icon, x, y, size = 1) => ({ icon, x, y, size }), oval = (x, y, a, b, fill = 'none', w = 1) => ({ oval: [x, y, a, b], fill, w });
+  const G = () => ln([[8, 181], [192, 181]], .8), pal = (s, m) => ({ ...m, man: 'other', hair: s.hair || 'short', ...(s.kid ? { size: .75 } : {}) });
+  const st = (x, o = {}) => ({ man: 'me', head: [x, 98], hip: [x, 140], hands: [[x - 24, 128], [x + 24, 128]], feet: [[x - 10, 180], [x + 10, 180]], look: 0, mood: 'smile', ...o });
+  const kidy = (s, x, o) => s.kid ? pal(s, { head: [x, 118], hip: [x, 150], hands: o.hands, feet: [[x - 8, 180], [x + 8, 180]], look: o.look, mood: o.mood }) : pal(s, st(x, o));
+  const happy = (s, m) => s.mood === 'smile' ? m : s.mood;
+  Object.assign(root.SCENES, {
+    sky: { k: '雲 白雲 天空 彩虹 藍天 飛機雲 恐龍 發呆看天 放空 風好舒服 星期天', bg: 'none', f: s => [
+      box(8, 10, 192, 134, 'soft', .5), shape([[24, 66], [20, 48], [38, 38], [54, 26], [76, 32], [88, 44], [104, 46], [106, 62], [92, 70], [46, 70]], 'paper'), ic('cloud', 154, 40, 1), ic('cloud', 142, 88, .7), shape([[8, 182], [8, 140], [60, 128], [130, 130], [192, 142], [192, 182]], 'color'), { man: 'me', head: [62, 138], hip: [106, 146], hands: [[44, 124], [88, 160]], feet: [[142, 150], [146, 158]], look: 0, mood: 'calm' }, ic('flower', 168, 148, .7), ln([[24, 156], [28, 148]], .8), ln([[156, 170], [160, 162]], .8)] },
+    mirror: { k: '剪頭髮 頭髮 瀏海 理髮 理髮師 髮型 染髮 照鏡子 鏡子 好看 新衣服 穿搭 洋裝 化妝 指甲 眼鏡 剪髮', bg: 'room', f: s => [
+      oval(138, 88, 40, 58, 'color2', 1.2), oval(138, 88, 32, 50, 'paper', .8), { man: 'me', size: .95, head: [138, 82], hip: [138, 116], hands: [[118, 74], [156, 110]], feet: [[130, 130], [146, 130]], look: 0, mood: 'laugh' }, ln([[138, 146], [138, 180]], 1.4), ln([[118, 180], [158, 180]], 1.4), st(54, { hands: [[32, 82], [78, 122]], look: 1, mood: happy(s, 'laugh') }), ic('spark', 176, 36, .9), ic('star', 30, 52, .8), G()] },
+    swim: { k: '游泳 泳池 蛙式 自由式 潛水 浮潛 換氣 玩水 水上 泡水', bg: 'circle', f: s => [
+      ic('sun', 160, 38, .9), { man: 'me', head: [116, 92], hip: [66, 116], hands: [[150, 66], [168, 108]], feet: [[24, 112], [22, 128]], look: 1, mood: happy(s, 'laugh') }, shape([[8, 118], [32, 110], [56, 120], [82, 111], [108, 121], [134, 112], [160, 121], [192, 112], [192, 184], [8, 184]], 'color'), ln([[24, 140], [40, 134], [56, 140]], .9), ln([[96, 150], [112, 144], [128, 150]], .9), ln([[146, 138], [160, 132], [174, 138]], .9), oval(150, 92, 3, 4, 'paper', .7), oval(162, 84, 2.5, 3, 'paper', .7)] },
+    lucky: { k: '發票 中獎 幸運 剛好 運氣 綠燈 撿到錢 房租 薪水 發薪 獎金 省錢 特價 優惠 巧合 沒遲到 及時 最後一個 還有位子 抽中', bg: 'confetti', f: s => [
+      ...[[40, 50, 1.2], [84, 28, .9], [150, 44, 1.5], [176, 96, .8], [26, 104, .7]].map(a => ic('star', ...a)), { man: 'me', head: [98, 92], hip: [98, 134], hands: [[62, 72], [136, 70]], feet: [[78, 172], [120, 168]], look: 0, mood: happy(s, 'laugh') }, oval(98, 182, 34, 4, 'color2', .7)] },
+    snack: { k: '冰 冰淇淋 甜甜圈 巧克力 布丁 零食 點心 甜點 雞蛋糕 地瓜 糖果 剉冰 豆花 鬆餅 可頌 麵包店', bg: 'halftone', f: s => [
+      st(56, { hands: [[32, 128], [96, 126]], look: 1, mood: happy(s, 'laugh') }), { line: [[106, 104], [158, 104], [132, 176]], close: true, sharp: true, fill: 'stripes' }, shape([[100, 104], [102, 78], [120, 70], [146, 70], [162, 80], [164, 104], [148, 110], [132, 104], [116, 111]], 'color'), shape([[112, 72], [114, 50], [132, 40], [150, 50], [152, 72]], 'color2'), oval(132, 34, 6, 6, 'color', .9), ic('heart', 60, 50, 1), G()] },
+    moving: { k: '搬家 搬東西 搬 箱子 紙箱 新家 租屋 行李箱 幫我搬 扛', bg: 'room', f: s => [
+      box(120, 132, 184, 180, 'color'), box(128, 92, 176, 132, 'color2'), ln([[152, 132], [152, 146]], .8), ln([[152, 92], [152, 104]], .8), ...(s.who ? [st(28, { hands: [[14, 118], [44, 122]], look: 1, mood: happy(s, 'smile') }), pal({ ...s, kid: 0 }, st(98, { hands: [[72, 122], [112, 118]], look: -1, mood: 'smile' })), box(42, 104, 78, 134, 'stripes')] : [st(60, { hands: [[42, 122], [80, 122]], look: 1, mood: happy(s, 'smile') }), box(40, 110, 82, 140, 'stripes')]), G()] },
+    memory: { k: '過世 離世 走了之後 不在了 忌日 告別式 掃墓 懷念 天上', bg: 'circle', gone: 1, f: s => [
+      box(116, 40, 176, 112, 'color2', 1.2), box(124, 48, 168, 104, 'paper', .8), ic('heart', 146, 78, 1.8), box(98, 130, 192, 137, 'color'), ln([[108, 137], [106, 180]]), ln([[184, 137], [186, 180]]), ic('flower', 118, 117, .75), ic('cup', 170, 119, .7), box(40, 146, 72, 151, 'color2'), ln([[45, 151], [43, 180]]), ln([[67, 151], [69, 180]]), { man: 'me', head: [56, 96], hip: [54, 140], hands: [[42, 126], [76, 124]], feet: [[84, 179], [94, 179]], look: 1, mood: 'calm' }, G()] },
+    class: { k: '上課 下課 教室 課堂 評語 作文 講義 教授 導師 國中 高中 小學 大學 開學 畢業 同梯', bg: 'room', f: s => [
+      box(70, 22, 188, 98, 'color'), ln([[84, 50], [116, 50]], 1), ln([[84, 66], [104, 66]], 1), ic('star', 156, 58, 1.8), pal({ ...s, kid: 0 }, { head: [128, 106], hip: [128, 144], hands: [[108, 134], [152, 78]], feet: [[118, 180], [138, 180]], look: -1, mood: 'smile' }), { man: 'me', head: [42, 100], hip: [40, 142], hands: [[26, 62], [66, 130]], feet: [[52, 179], [62, 179]], look: 1, mood: happy(s, 'smile') }, box(54, 134, 96, 140, 'color2'), ln([[88, 140], [90, 180]]), box(22, 148, 54, 153, 'color2'), ln([[27, 153], [25, 180]]), G()] },
+    // 通用圖：g:1 不靠關鍵字，配不到時才用；有別人時用 chat 系列，只有自己時用 calm 系列
+    chat: { k: '', g: 'who', bg: 'circle', f: s => [st(58, { hands: [[36, 126], [84, 112]], look: 1, mood: happy(s, 'smile') }), kidy(s, 142, { hands: [[116, 112], [164, 126]], look: -1, mood: 'smile' }), ic('heart', 100, 100, 1.7), ln([[88, 72], [84, 62]], .8), ln([[100, 68], [100, 56]], .8), ln([[112, 72], [116, 62]], .8), G()] },
+    five: { k: '', g: 'who', bg: 'rays', f: s => [{ man: 'me', head: [58, 96], hip: [54, 138], hands: [[30, 122], [98, 72]], feet: [[36, 178], [70, 180]], look: 1, mood: happy(s, 'laugh') }, kidy(s, 142, { hands: [[104, 72], [168, 122]], look: -1, mood: s.mood === 'sad' ? 'calm' : 'laugh' }), ic('spark', 101, 62, 1.1), ic('star', 34, 44, .7), ic('star', 170, 40, .8), G()] },
+    bench: { k: '', g: 'who', bg: 'hills', f: s => [ic('cloud', 48, 40, .9), box(34, 138, 166, 145, 'color'), ln([[44, 145], [44, 180]], 1.2), ln([[156, 145], [156, 180]], 1.2), { man: 'me', back: true, head: [74, 94], hip: [74, 136], hands: [[52, 134], [96, 134]], feet: [[66, 178], [80, 178]] }, pal({ ...s, kid: 0 }, { back: true, head: [126, s.kid ? 104 : 94], hip: [126, 136], hands: [[104, 134], [148, 134]], feet: [[118, 178], [134, 178]] }), ic('heart', 100, 58, 1.1), G()] },
+    write: { k: '', g: 'solo', bg: 'room', f: s => [{ line: [[116, 112], [172, 104], [180, 162], [124, 170]], close: true, sharp: true, fill: 'paper' }, ln([[128, 124], [160, 120]], .8), ln([[130, 138], [162, 134]], .8), ic('heart', 152, 150, .7), st(66, { hands: [[40, 126], [120, 136]], look: 1, mood: happy(s, 'smile') }), ln([[116, 144], [132, 112]], 1.6), ic('star', 44, 48, .8), G()] },
+    bubble: { k: '', g: 'solo', bg: 'halftone', f: s => [st(72, { hands: [[56, 128], [90, 112]], look: 1, mood: happy(s, 'calm') }), oval(98, 74, 3.5, 3.5, 'paper', .8), oval(108, 62, 5.5, 5, 'paper', .8), ic('cloud', 142, 42, 1.9), ic('heart', 142, 40, 1.1), ic('flower', 160, 152, 1.1), G()] },
+  });
+  root.SCENES.calm.g = 'solo';
+})(typeof window === 'undefined' ? globalThis : window);
+
+// 補充詞彙：讓情境庫認得更多說法
+(function (root) {
+  const M = {
+    cafe: '手搖 果汁 啤酒 小酌 喝一杯 喝茶 咖啡機 美式 抹茶 紅茶 綠茶', stall: '蛋餅 飯糰 多給 多加 多煮 打折 免費 熟客 店家 雞排 鹹酥雞 滷味 飲料店 便利商店 超商', noodles: '披薩 壽司 牛排 炸雞 水果 芒果 西瓜 草莓 麵包 餛飩 燒肉 泡麵 吃完 吃飽 好吃 滿足 冰淇淋 滷肉 雞湯 早午餐 吃了',
+    birthday: '壽星 吹蠟燭 生日快樂 週年 紀念日', cook: '舒芙蕾 做蛋糕 學會做 包水餃 蘿蔔糕 粽子 煮了 煮給 煎 烤箱 食譜 燉 蒸 電鍋 做便當 煮飯', familymeal: '停電 冬至 湯圓 一桌 一起吃飯 一起吃 晚餐桌 除夕 圍在一起 爸媽', catlap: '貓 橘貓 罐罐 踏踏 貓砂', pet: '狗 小狗 牽繩 摸摸 散步的狗 黃金獵犬 兔子 鸚鵡', umbrella: '傘 雨衣 淋濕 共撐', rainwindow: '午後 沒什麼事 慢慢來 什麼都不做 放假在家 一個人在家 待在家', park: '出門 河堤 野餐 落葉 楓葉 涼風 秋天 春天 太陽 繞路 走走 走回家 芒果樹 大樹 陽台', sea: '海浪 日出 沙子 踩水 衝浪 天空 彩霞 夕陽 橘色 粉紅色 看海', mountain: '攻頂 露營 帳篷 瀑布 森林 雲海', stars: '抬頭 滿月 夜景 頂樓', transit: '末班車 站務 地鐵 台鐵 搭車 坐過站 空位 有位子 準時', ride: '發動 修車 加油 加滿油 載 載我 停車 停車位 計程車 Uber 後座 加油站 開車', bike: '單車', call: '打給 講電話 聊到 電話那頭 語音', message: '訊息 傳來 傳了 已讀 祝福 群組 截圖 email 回信', desk: '專題 程式 期中 期末 考試 考卷 複習 筆記 實驗 簡報做完 交出去 交報告 截止 加班 寫完 論文 deadline', success: '被接受 投稿 第一次贏 有數據 考上 對了 考上 過了 拿到 達標 解開 升職 加薪 面試上 面試過 offer 錄取 破紀錄 冠軍', stage: '講完 報告完 上場 舞台 觀眾 主持 分享會', reading: '一本 讀完 章 詩', music: '歌 播到 播放 鼓 小提琴 樂器 練琴 合唱', tv: '午夜場 整個廳 爆米花 票根 電影院 看完 綜藝 影片 卡通 片尾', gift: '寄了 寄來 一箱 送了我 送的 紅包 中獎 抽中 小卡 帶回來給我', hug: '打氣 互相 抱 抱著 肩膀 沒說什麼 什麼都沒說 坐在我旁邊 聽我說 聽我抱怨 道歉 對不起 陪我 分手 被罵 崩潰', sick: '牙 抽血 疫苗 健檢 正常 看牙 拔牙 點滴 掛號 牙醫 頭痛 肚子痛 打針 檢查 報告正常 退燒 住院 復健 看診 藥局 胃痛 護士', sleep: '醒來 外套 睡著 枕頭 好眠 睡飽 躺在床上 起床 鬧鐘 小睡 補眠', run: '教練 夜跑 跑完 操場 體脂 深蹲 游泳 健身房 爬樓梯 伸展 十公里', ball: '投籃 三分球 發球 網球 進球', stranger: '水電師傅 師傅 讓我先 扶我 幫我撿 幫我開門 按住電梯 等我 提醒我 不認識 鑰匙 手機掉 掉了 失而復得', letter: '紙條 便利貼 寫著 字條 稱讚我 說我 誇我 明信片 感謝信', plant: '收成 蒜頭 種的 發了芽 花 種子 葉子 新芽 仙人掌 薄荷 番茄 菜園 玫瑰 向日葵 芒果樹', clean: '衣服 洗完 曬衣服 棉被曬 丟掉 地板 拖地 廁所 搬家 換床單 冰箱 整齊 衣櫃', kid: '對我笑 第一次叫 學會走路 牙牙學語 鞋帶 作業簿 小孩子', elder: '老人家 長輩 阿伯 說故事 年輕時 下棋 老家', self: '沒事了 戒菸 戒酒 第三十天 沒有哭 不敢 說清楚 第一次 撐到 撐住 沒有放棄 最後一題 說出口 拒絕 面對 鼓起勇氣 不怪自己 對自己 好好休息 自己一個人', travel: '旅館 護照 車票 迷路 觀光 沖繩 墾丁 台東 韓國 首爾 東京 大阪 風景', fireworks: '跨年 煙火 天燈 燈籠 聖誕樹', team: '學長 同事 帶我 教會我 幫我看 幫我改 幫我找 實習 前輩 助教 小組 罩我', idea: '領悟 開竅 頓悟 設計 插畫 手作 編織 陶藝 拼圖 完成一幅 終於懂', game: '打遊戲 牌 麻將 夾娃娃 抓到寶可夢 樂高 密室', bath: '熱水澡 沖澡 泡湯 三溫暖 熱敷', calm: '還好 活著 呼吸 健康'
+  };
+  for (const [id, w] of Object.entries(M)) SCENES[id].k += ' ' + w;
+})(typeof window === 'undefined' ? globalThis : window);
+
+// 在裝置上把日記配到情境庫，不用 AI。match(文字) → {id, s, score, sure, why}；draw(...) → 和 AI 畫圖同格式的 JSON
+(function (root) {
+  const STOP = '花錢 花了 花時間 花費 這種 一種 那種 各種 種類 相信 自信 信心 信用 海報 上海 腦海 浪費 誇張 開玩笑 書包 秘書 說明書 床單 玩具 歌單 茶几 湯匙 花生 花椰菜 狗血 熱狗 書桌 證書 海苔 海鮮 瀏海 海綿 大海報 花心 眼花 老花 花式 抱怨 抱歉 書局老闆 字牌 招牌 車牌 品牌 名牌 牌子 文章 印章 徽章 打鼓勵 承載 下載 過了一 過了很 過了好 打給我看 看完醫生 想起床 牙膏 前男友 前女友 前夫 前妻 牙牙學語'.split(' ');
+  const WHO = [['女兒 妹妹 外甥女 姪女', 'long', 1], ['兒子 弟弟 姪子 外甥 小孩 孩子 小朋友 寶寶', 'short', 1], ['媽媽 我媽 阿嬤 奶奶 外婆 阿姨 姑姑 老闆娘 婆婆 岳母 老太太 護理師 房東太太', 'bun', 0], ['女友 女朋友 老婆 太太 姊姊 姐姐 學姊 閨蜜 女生 女孩 她', 'long', 0], ['爸爸 我爸 阿公 爺爺 外公 叔叔 伯伯 老闆 男友 男朋友 老公 哥哥 學長 司機 大叔 阿伯', 'short', 0], ['朋友 同事 同學 室友 老師 教授 主管 醫生 店員 鄰居 路人 陌生人 隊友 組員 客人 家人 爸媽 對方 有人 大家 他們 他 你 理髮師 學妹 學弟 教練', 'short', 0]].flatMap(([w, hair, kid]) => w.split(' ').map(x => [x, hair, kid])).sort((a, b) => b[0].length - a[0].length);
+  const GONE = /走了(之後|以後)|(阿公|阿嬤|爺爺|奶奶|外公|外婆|爸爸|媽媽)走了|夢到.{0,4}(阿公|阿嬤|爺爺|奶奶|外公|外婆)|過世|離世|去世|不在了|離開我們|忌日|告別式|天上的?|想念.{0,4}(阿公|阿嬤|爺爺|奶奶|外公|外婆|爸|媽)/; // 懷念逝者：不畫對方開心的樣子
+  const CAREFUL = /過世|離世|去世|不在了|離開我們|走了(以後|之後|好|很|\d|一|兩|三|半)|忌日|告別|天上|想念|夢到|難過|傷心|哭|低落|沮喪|委屈|失戀|分手|離婚|吵架|冷戰|罵|摔|跌倒|撞|車禍|受傷|急診|住院|手術|開刀|癌|化療|確診|憂鬱|焦慮|恐慌|崩潰|裁員|失業|落榜|沒上|失敗|搞砸|害怕|孤單|寂寞|撐不|好累|很累|悶|痛|生病|不舒服|發燒|病|吵了|騙|欺負|霸凌|遺憾|後悔|自責|寵物走|安樂|墓|掃墓|葬|靈堂|前男友|前女友|前夫|前妻/; // 難過、生病、意外：不套現成的圖
+  const VAGUE = new Set('準時 落葉 騎車 啤酒 披薩 芒果 剛好 終於 完成 做到 天氣 風景 工作 大家 今天 過了 拿到 說我 努力 聊天 自己 休息 等我 看完 幫忙 謝謝你 感謝 傳來 傳了 風景 日常 普通 吃了 故事 影片 健康 照片 等我 幫我 掉了 祝福 對自己 天空 衣服 起床 身體 設計 爬到 剛好 及時 好看 放空 報告 照片 大學 國中 高中 小學 分手快樂 說故事 故事 地板 房間 搬 第一次 陪我 學會 收到'.split(' ')), ROLE = new Set('阿姨 店員 老闆 老闆娘 同事 主管 同學 組員 學長 學姊 老師 教授 前輩 助教 隊友 弟弟 妹妹 學生 家人 爸媽 路人 陌生人 客人 醫生 護理師 司機'.split(' ')), LOW = { elder: .3, kid: .3, team: .2, familymeal: .1, calm: .5, self: .1 }, STRONG = new Set([...'貓狗傘歌海麵']);
+  const has = (t, w) => { let i = -1; while ((i = t.indexOf(w, i + 1)) >= 0) if (!/(沒有|沒|不用|不想|忘了帶)$/.test(t.slice(Math.max(0, i - 3), i))) return true; return false };
+  function read(raw) {
+    let t = raw; for (const w of STOP) t = t.split(w).join('＿'.repeat(w.length));
+    const gone = GONE.test(t), w = gone ? null : WHO.find(x => t.includes(x[0]));
+    const mood = gone ? 'calm' : /難過|傷心|低落|沮喪|委屈|失戀|大哭|沒上|落榜|好想哭/.test(t) ? 'sad' : /笑到|大笑|好笑|超爽|好爽|超開心|太棒/.test(t) ? 'laugh' : /平靜|安靜|舒服|放鬆|安心|慢慢/.test(t) ? 'calm' : 'smile';
+    return { t, gone, s: { who: w ? w[0] : null, hair: w?.[1], kid: w?.[2] || 0, pet: /狗/.test(t) ? 'dog' : /貓/.test(t) ? 'cat' : null, mood, food: /蛋糕|甜/.test(t) ? 'cake' : /咖啡|飲料|奶茶|豆漿|茶/.test(t) ? 'cup' : 'bowl' } };
+  }
+  const hash = x => [...x].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  function match(raw, recent = []) {
+    const { t, gone, s } = read(raw), rank = [];
+    for (const [id, c] of Object.entries(SCENES)) {
+      const hit = [...new Set(c.k.split(' ').filter(Boolean))].filter(w => has(t, w)), top = hit.filter(w => !hit.some(v => v !== w && v.includes(w)));
+      let n = top.reduce((a, w) => a + (VAGUE.has(w) ? .7 : ROLE.has(w) ? 1 : w.length === 1 ? (STRONG.has(w) ? 2 : 1.4) : w.length === 2 ? 2 : 3), 0);
+      if (c.need && !s.who) n *= .5; if (c.weak) n *= .4; if (gone && c.need) n = 0;
+      if (c.g) n = Math.min(n, 1.7);
+      if (c.gone) n = gone ? n + 3.5 : 0;
+      if (id === 'stranger' && s.who && /幫我|替我|借我|借給|主動|撿回|撿到|扶|陪我|順便/.test(t)) n += 1.2;
+      n -= n ? LOW[id] || 0 : 0;
+      const r = recent.indexOf(id); if (r >= 0 && n) n -= Math.max(0, .9 - r * .2);
+      if (n > 0) rank.push([id, n, top]);
+    }
+    rank.sort((a, b) => b[1] - a[1]);
+    const b = rank[0], sure = !!b && b[1] >= 1.65, safe = !!b && !gone && !CAREFUL.test(raw) && b[1] >= 1.9 && b[1] - (rank[1]?.[1] || 0) >= .5;
+    const gen = Object.keys(SCENES).filter(k => SCENES[k].g === (s.who ? 'who' : 'solo') && !recent.slice(0, 2).includes(k));
+    const careful = gone || CAREFUL.test(raw);
+    return { careful, id: sure ? b[0] : gen[hash(raw) % gen.length], sure, safe, score: b?.[1] || 0, why: b?.[2] || [], next: rank.slice(1, 4).map(x => x[0]), s, gone };
+  }
+  const flip = it => it.map(m => { const X = v => 200 - v, P = p => [X(p[0]), p[1]]; if (m.man) return { ...m, head: P(m.head), hip: P(m.hip), hands: [P(m.hands[1]), P(m.hands[0])], feet: [P(m.feet[1]), P(m.feet[0])], look: -(m.look || 0) }; if (m.line) return { ...m, line: m.line.map(P) }; if (m.oval) return { ...m, oval: [X(m.oval[0]), ...m.oval.slice(1)] }; return { ...m, x: X(m.x), ...(m.pet ? { look: -(m.look || 1) } : {}) } });
+  function caption(raw, why) { // 用日記裡最短又最有內容的一句當標題
+    const c = raw.split(/[，。！？、；：\n!?,.]+/).map(x => x.trim().replace(/^(今天|謝謝|感謝|感恩|雖然|但是|但|後來|還有|然後|而且|只是|覺得)+/, '')).filter(x => x.length >= 3 && x.length <= 15 && !/感謝|感恩/.test(x));
+    return c.map((x, i) => [x, (why.some(w => x.includes(w)) ? 2 : 0) + (/[我她他牠]/.test(x) ? .8 : 0) + (i ? .5 : 0) - Math.abs(x.length - 9) * .12]).sort((a, b) => b[1] - a[1])[0]?.[0] || (x => x.length > 15 ? x.slice(0, 14) + '…' : x)(raw.split(/[，。！？、；：\n!?,]+/)[0].trim());
+  }
+  const OUT = new Set('stall umbrella pet park run ride bike travel stranger elder ball transit'.split(' '));
+  function draw(raw, { recent = [], colors = [], id, soft } = {}) {
+    const m = match(raw, recent), k = id || m.id, c = SCENES[k], h = hash(raw), free = Object.keys(PAL).filter(x => !colors.includes(x));
+    let bg = c.bg; if (OUT.has(k)) bg = /雨/.test(raw) ? 'rain' : /下雪/.test(raw) ? 'snow' : /晚上|半夜|凌晨|深夜/.test(raw) ? 'night' : bg;
+    if (soft) m.s = { ...m.s, who: null, mood: 'calm' };
+    let items = c.f(m.s); if (h % 2) items = flip(items);
+    return { ...m, d: { v: 2, caption: caption(raw, m.why), color: free[h % free.length], bg, items } };
+  }
+  // 給人挑的候選圖：第一張最合適；難過、生病的日子先給安靜的圖
+  function choices(raw) {
+    const m = match(raw), soft = ['calm', 'rainwindow', 'write', 'bubble'], gen = Object.keys(SCENES).filter(k => SCENES[k].g === (m.s.who ? 'who' : 'solo'));
+    const l = m.gone ? ['memory', 'stars', ...soft] : m.careful ? [...(m.id === 'sick' ? ['sick'] : ['calm', ...(m.score >= 1.9 ? [m.id] : [])]), .../生病|不舒服|發燒|住院|手術|急診|痛|確診/.test(raw) ? ['sick'] : [], 'calm', 'rainwindow', 'write', 'bubble'] : [m.id, ...m.next, ...gen, ...soft];
+    return { ids: [...new Set(l)].slice(0, 4), soft: m.careful };
+  }
+  Object.assign(root, { match, draw, flip, caption, hash, choices });
+})(typeof window === 'undefined' ? globalThis : window);
+
+(function(root){root.NAMES={cafe:'喝咖啡',stall:'小店多給我',noodles:'大口吃',birthday:'慶生',cook:'下廚',familymeal:'一桌人吃飯',catlap:'貓窩腿上',pet:'遛狗',umbrella:'撐傘',rainwindow:'窗邊看雨',park:'公園散步',sea:'看海',mountain:'攻頂',stars:'看星星',transit:'搭車',ride:'載我一程',bike:'騎單車',call:'講電話',message:'收到訊息',desk:'挑燈趕工',success:'做到了',stage:'上台',reading:'讀書',music:'聽音樂',tv:'看電影',gift:'收到禮物',hug:'擁抱',sick:'被照顧',sleep:'好好睡',run:'跑步',ball:'打球',stranger:'有人幫忙',letter:'一封信',plant:'種花',clean:'打掃',kid:'跟小孩玩',elder:'陪長輩聊天',self:'謝謝自己',travel:'旅行',fireworks:'看煙火',team:'一起解決',idea:'想通了',game:'打電動',bath:'泡澡',calm:'平凡的一天',sky:'躺著看雲',mirror:'照鏡子',swim:'游泳',lucky:'小幸運',snack:'吃冰',moving:'搬東西',memory:'懷念',class:'上課',chat:'兩個人',five:'擊掌',bench:'並肩坐',write:'寫日記',bubble:'想著一件事'}})(typeof window==='undefined'?globalThis:window);
+
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),pad2=n=>String(n).padStart(2,'0'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const key=(y,m,d)=>y+'-'+pad2(m+1)+'-'+pad2(d),kd=d=>key(d.getFullYear(),d.getMonth(),d.getDate()),today=()=>kd(new Date()),yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return kd(d)};
+const nice=s=>{const[y,m,d]=s.split('-').map(Number);return`${m} 月 ${d} 日 週${'日一二三四五六'[new Date(y,m-1,d).getDay()]}`};
+const ASK=['今天誰讓你輕鬆了一點？','今天哪一刻，你偷偷笑了？','今天吃到什麼，覺得真好？','今天看到什麼漂亮的東西？','今天有什麼比想像中順利？','今天想謝謝自己哪件事？','今天誰對你說了好聽的話？','哪個陌生人今天對你不錯？','你今天撐過了什麼？','今天哪件平凡的事，其實很幸運？'];
+const SEEDS=['今天吃到','有人幫我','終於','路上看到','謝謝自己'];
+const NM=NAMES,cols=Object.keys(PAL),CN={coral:'珊瑚橘',yellow:'黃',blue:'藍',pink:'粉紅',green:'綠',purple:'紫',mint:'薄荷綠',orange:'橘',berry:'莓紅',sky:'天藍',lime:'萊姆綠',sunset:'夕陽紅'};
+
+// Everything lives in localStorage under one key: {days:{'YYYY-MM-DD':{text,at,d}}, bak}. d is the drawing itself, so later changes to the scenes never alter old days.
+const K='beandiary.v1',good=k=>/^\d{4}-\d\d-\d\d$/.test(k);let mem=null;
+function load(){try{const s=JSON.parse(localStorage.getItem(K)||'null');if(s&&s.days)return s}catch{}return mem||{days:{}}}
+function save(s){mem=s;try{localStorage.setItem(K,JSON.stringify(s));return true}catch{toast('這個瀏覽器現在存不了日記，請先複製文字');return false}}
+let S=load(),E=S.days,N=new Date(),Y=N.getFullYear(),M=N.getMonth(),askN=Math.floor(Date.now()/864e5),popK='';
+function put(k,e){S=load();E=S.days;if(e)E[k]=e;else delete E[k];const ok=save(S);render();return ok}
+const draftGet=()=>{try{return JSON.parse(localStorage.getItem(K+'.draft'))}catch{return null}},draftSet=v=>{try{v?localStorage.setItem(K+'.draft',JSON.stringify(v)):localStorage.removeItem(K+'.draft')}catch{}};
+
+const DEMO={v:2,tone:'one',color:'coral',bg:SCENES.write.bg,items:SCENES.write.f({mood:'smile'})};
+function render(){const t=today(),e=E[t],ks=Object.keys(E),n=ks.length;
+  $('stat').textContent=n?`收集了 ${n} 天`:'';$('date0').textContent=nice(t);
+  $('ttl').textContent=e?e.d.caption:n?ASK[askN%ASK.length]:'寫一句好事，\n馬上變成一張圖';
+  $('sub').hidden=n>0&&!e;$('sub').textContent=e?'今天收好了，明天見。':'不用登入，日記只留在你的裝置裡。';
+  $('write').textContent=e?'分享今天這張':n?'寫今天':'寫第一篇';$('swap').hidden=!!e||!n;$('yest').hidden=!n||!!E[yday()];
+  $('hero').innerHTML=bean(e?e.d:DEMO);$('hero').setAttribute('aria-label',e?'看今天的日記':'寫今天');
+  $('mon').textContent=`${Y} 年 ${M+1} 月`;const c=new Date();$('next').disabled=Y===c.getFullYear()&&M===c.getMonth();
+  let h=[...'日一二三四五六'].map(x=>`<span>${x}</span>`).join('')+'<span></span>'.repeat(new Date(Y,M,1).getDay()),any=0;
+  for(let d=1,L=new Date(Y,M+1,0).getDate();d<=L;d++){const k=key(Y,M,d),x=E[k];if(x)any=1;h+=`<button data-k="${k}" ${k>t?'disabled':''} class="${k===popK?'pop':k===t&&!x?'now':''}" aria-label="${nice(k)}${x?'，'+esc(x.d.caption):'，還沒寫'}">${x?bean(x.d,1.7):d}</button>`}
+  $('g').innerHTML=h;$('monImg').hidden=!any;
+  $('last').textContent=!n?'還沒有日記可以備份。':S.bak?`上次備份：${nice(kd(new Date(S.bak)))}`:'還沒有備份過。';$('bak').disabled=$('copy').disabled=!n}
+
+// 寫
+let P=null,padK;
+function openPad(k,text){padK=k;const e=E[k],dr=draftGet();$('padD').textContent=nice(k);$('padT').textContent=k===today()?'今天有什麼好事？':'這天有什麼好事？';$('txt').value=text??(e?e.text:dr?.k===k?dr.t:'');$('txt').placeholder=ASK[askN%ASK.length];$('only').hidden=!e;chk();if(!$('pad').open)$('pad').showModal();$('txt').focus()}
+const chk=()=>{const v=$('txt').value.trim();$('draw').disabled=$('only').disabled=!v;$('seeds').hidden=!!v};
+$('seeds').innerHTML=SEEDS.map(s=>`<button class="chip">${s}…</button>`).join('');
+$('seeds').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('txt').value=b.textContent.slice(0,-1);chk();$('txt').focus();$('txt').setSelectionRange(99,99)};
+$('txt').oninput=()=>{if(!E[padK])draftSet({k:padK,t:$('txt').value});chk()};
+$('only').onclick=()=>{const k=padK;put(k,{...E[k],text:$('txt').value.trim(),at:Date.now()});$('pad').close();openDay(k)};
+
+// 挑圖
+const near=k=>Object.keys(E).filter(i=>i!==k).sort((a,b)=>Math.abs(new Date(a)-new Date(k))-Math.abs(new Date(b)-new Date(k))).slice(0,6).map(i=>E[i].d.color);
+const make=(id,color)=>{const own=id===match(P.text).id,r=draw(P.text,{id,colors:near(P.k),soft:P.soft&&!own});return{...r.d,tone:'one',s:id,...(color&&{color})}};
+function openPick(k,text,keep){const c=choices(text),e=E[k];P={k,text,ids:c.ids,soft:c.soft,fresh:!e};
+  if(keep&&e){P.id=e.d.s;P.color=e.d.color;P.cap=e.d.caption;P.d=e.d;if(P.id&&!P.ids.includes(P.id))P.ids=[P.id,...P.ids].slice(0,4)}else{P.id=c.ids[0];P.d=make(P.id);P.color=P.d.color;P.cap=P.d.caption}
+  put(k,P.fresh?{text,at:Date.now(),d:P.d}:{...e,text,at:Date.now()}); // the words are safe before the picture is confirmed
+  $('help').hidden=!/自殺|想死|不想活|活不下去|輕生|自殘|傷害自己|想消失/.test(text);$('pickD').textContent=nice(k);$('cap').value=P.cap;showPick(true);if(!$('pick').open)$('pick').showModal();$('pick').firstElementChild.scrollTop=0}
+function showPick(anim){$('pic').innerHTML=bean(P.d);if(anim)$('pic').firstChild.classList.add('go');
+  $('alts').innerHTML=P.ids.map(id=>`<button data-id="${id}" class="${id===P.id?'on':''}" aria-label="${NM[id]}" aria-pressed="${id===P.id}">${bean(id===P.id?P.d:make(id,P.color),1.5)}</button>`).join('')+'<button data-id="">更多</button>';
+  $('cols').innerHTML=cols.map(c=>`<button data-c="${c}" class="${c===P.color?'on':''}" style="--c:${PAL[c][0]}" aria-label="${CN[c]}" aria-pressed="${c===P.color}"><i></i></button>`).join('')}
+const choose=id=>{P.id=id;P.d=make(id,P.color);showPick(true)};
+$('alts').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.id)return choose(b.dataset.id);$('lib').innerHTML=Object.keys(SCENES).map(id=>`<button data-id="${id}" class="${id===P.id?'on':''}">${bean(make(id,P.color),1.3)}${NM[id]}</button>`).join('');$('all').showModal()};
+$('lib').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;if(!P.ids.includes(id))P.ids=[id,...P.ids].slice(0,4);$('all').close();choose(id)};
+$('cols').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.color=b.dataset.c;P.d={...P.d,v:2,tone:'one',color:P.color};showPick()};
+$('cap').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)e.target.blur()};
+$('reword').onclick=()=>{const p=P;$('pick').close();openPad(p.k,p.text)};
+$('ok').onclick=()=>{const p=P,first=Object.keys(E).length===1&&p.fresh;const ok=put(p.k,{text:p.text,at:Date.now(),d:{...p.d,caption:$('cap').value.trim()||p.cap}});
+  const[y,m]=p.k.split('-').map(Number);Y=y;M=m-1;popK=p.k;render();popK='';$('pick').close();
+  document.querySelector(`#g [data-k="${p.k}"]`)?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  if(ok)toast(first?'收好了，這是你的第一天':p.fresh?`收好了，第 ${Object.keys(E).length} 天`:'改好了');navigator.storage?.persist?.().catch(()=>{})};
+$('draw').onclick=()=>{const t=$('txt').value.trim(),k=padK;if(!t)return;draftSet(null);$('pad').close();openPick(k,t)};
+
+// 看某一天
+let cur;
+function openDay(k){cur=k;const e=E[k];if(!e)return;$('dayD').textContent=nice(k);$('dpic').innerHTML=bean(e.d);$('dcap').textContent=e.d.caption;$('say').textContent=e.text;const l=Object.keys(E).sort(),i=l.indexOf(k);$('older').disabled=!i;$('newer').disabled=i===l.length-1;if(!$('day').open)$('day').showModal();$('day').firstElementChild.scrollTop=0}
+const step=n=>{const l=Object.keys(E).sort(),k=l[l.indexOf(cur)+n];if(k)openDay(k)};$('older').onclick=()=>step(-1);$('newer').onclick=()=>step(1);
+$('day').onkeydown=e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)};
+$('repick').onclick=()=>{$('day').close();openPick(cur,E[cur].text,true)};$('edit').onclick=()=>{$('day').close();openPad(cur)};
+$('del').onclick=()=>{const k=cur,e=E[k];$('day').close();put(k,null);toast('刪掉了',()=>put(k,e))};
+
+// 圖片
+const F='-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif',toImg=(d,s,k)=>new Promise((r,x)=>{const i=new Image();i.onload=()=>r(i);i.onerror=x;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(bean(d,k).replace('<svg ',`<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" `))});
+const framed=!!window.claude||window!==window.top;let dl=null;if(framed)Promise.resolve(window.claude.use?.('downloads')).then(d=>dl=d).catch(()=>{});
+async function give(data,name,type){const f=new File([data],name,{type});
+  if(!framed&&matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return true}catch(e){if(e.name==='AbortError')return false}
+  if(dl)try{await dl.save({filename:name,data:f});return true}catch(e){if(e?.code==='declined')return false}
+  if(!framed){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);toast('存好了');return true}
+  if(type==='image/png'){$('shot').src=await new Promise(r=>{const q=new FileReader();q.onload=()=>r(q.result);q.readAsDataURL(f)});$('snap').showModal();return true}
+  return null}
+async function canvas(w,h,fn,name){try{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.fillStyle='#1d1d1f';x.textAlign='center';await fn(x);await give(await new Promise(r=>c.toBlob(r,'image/png')),name,'image/png')}catch{toast('這裡做不出圖片，可以先用截圖')}}
+const shareDay=k=>{const e=E[k];return canvas(1080,1350,async x=>{x.drawImage(await toImg(e.d,940),70,60);x.font='700 60px '+F;x.fillText(e.d.caption,540,1130,980);x.fillStyle='#6e6e73';x.font='34px '+F;x.fillText(nice(k),540,1200);x.font='600 28px '+F;x.fillText('豆子日記',540,1290)},`豆子日記-${k}.png`)};
+$('share').onclick=()=>shareDay(cur);
+$('monImg').onclick=()=>{const y=Y,m=M,f=new Date(y,m,1).getDay(),L=new Date(y,m+1,0).getDate(),R=Math.ceil((f+L)/7);canvas(1540,260+R*210,async x=>{x.font='700 76px '+F;x.fillText(`${y} 年 ${m+1} 月`,770,120);x.font='30px '+F;for(let d=1;d<=L;d++){const i=f+d-1,cx=35+i%7*210,cy=190+Math.floor(i/7)*210,e=E[key(y,m,d)];if(e)x.drawImage(await toImg(e.d,204,1.4),cx+3,cy);else{x.fillStyle='#b8b8bd';x.fillText(d,cx+105,cy+112)}}},`豆子日記-${y}-${pad2(m+1)}.png`)};
+
+// 備份與還原
+$('more').onclick=()=>{render();$('set').showModal()};
+$('bak').onclick=async()=>{const s=JSON.stringify({app:'beandiary',v:1,days:E});let r=await give(s,`豆子日記備份-${today()}.json`,'application/json');if(r===null)try{await navigator.clipboard.writeText(s);r=true;toast('備份內容複製好了，請貼到記事本保存')}catch{toast('這裡不能備份，請先複製全部文字')}if(r){S=load();E=S.days;S.bak=Date.now();save(S);render()}};
+$('copy').onclick=async()=>{const k=Object.keys(E).sort();try{await navigator.clipboard.writeText(k.map(i=>`${i}　${E[i].d.caption}\n${E[i].text}`).join('\n\n'));toast(`複製了 ${k.length} 天`)}catch{toast('這裡不能複製')}};
+function restore(t){let j;try{j=JSON.parse(t)}catch{}if(!j||j.app!=='beandiary'||typeof j.days!=='object')return toast('這不是豆子日記的備份');
+  S=load();E=S.days;let n=0;for(const[k,e]of Object.entries(j.days))if(good(k)&&k<=today()&&typeof e?.text==='string'&&Array.isArray(e.d?.items)&&!(E[k]?.at>=e.at)){const v={text:e.text.slice(0,1500),at:Number(e.at)||0,d:{v:2,tone:'one',caption:String(e.d.caption||'').slice(0,20),color:Object.hasOwn(PAL,e.d.color)?e.d.color:'coral',bg:/^(circle|halftone|rays|hills|sea|night|city|room|rain|snow|confetti)$/.test(e.d.bg)?e.d.bg:'none',s:Object.hasOwn(SCENES,e.d.s)?e.d.s:'write',items:e.d.items.slice(0,30)}};try{bean(v.d);v.d.caption||='那一天';E[k]=v;n++}catch{}}
+  if(!save(S))return;render();$('paste').value='';$('res').disabled=true;$('set').close();toast(n?`還原了 ${n} 天`:'這些日記都已經在這裡了')}
+$('pickf').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)restore(await f.text())};
+$('paste').oninput=()=>$('res').disabled=!$('paste').value.trim();$('res').onclick=()=>restore($('paste').value);
+
+let toT,un;function toast(m,fn){$('tm').textContent=m;un=fn;$('undo').hidden=!fn;const t=$('toast');try{t.hidePopover()}catch{}([...document.querySelectorAll('dialog[open]')].pop()||document.body).append(t);t.showPopover?.();clearTimeout(toT);toT=setTimeout(()=>{try{t.hidePopover()}catch{}},fn?7000:3200)}
+$('undo').onclick=()=>{un?.();$('toast').hidePopover()};
+$('hero').onclick=()=>{const t=today();E[t]?openDay(t):openPad(t)};$('write').onclick=()=>{const t=today();E[t]?shareDay(t):openPad(t)};$('yest').onclick=()=>openPad(yday());$('swap').onclick=()=>{askN++;render()};
+$('g').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)E[b.dataset.k]?openDay(b.dataset.k):openPad(b.dataset.k)};
+const go=n=>{const d=new Date(Y,M+n,1);Y=d.getFullYear();M=d.getMonth();render()};$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+addEventListener('storage',e=>{if(e.key===K){S=load();E=S.days;render()}});document.addEventListener('visibilitychange',()=>{if(!document.hidden){S=load();E=S.days;render()}});
+$('home1').hidden=framed;render();
+if(!framed&&'serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
